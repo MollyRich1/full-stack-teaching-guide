@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field, render_submit_button %}
+
+{% block title %}Assign Tasks - Pledge Tracker Mini{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Assign Tasks</h2>
+    <a href="{{ url_for('admin.tasks') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Tasks
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Assign Task to Users</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    {{ render_field(form.task) }}
+                    {{ render_field(form.users, input_class="form-select") }}
+                    
+                    {{ render_submit_button("Assign Tasks", "btn btn-primary") }}
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Instructions</h6>
+            </div>
+            <div class="card-body">
+                <ol class="mb-0">
+                    <li>Select a task from the dropdown</li>
+                    <li>Choose one or more users to assign the task to</li>
+                    <li>Click "Assign Tasks" to create the assignments</li>
+                </ol>
+                <div class="alert alert-info mt-3">
+                    <small>
+                        <strong>Note:</strong> Users who already have this task assigned will be skipped.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

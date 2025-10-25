@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Application Architecture - Pledge Tracker Mini{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2>🏗️ Application Architecture Guide</h2>
+            <p class="lead">Understanding how all the pieces fit together in our Flask application</p>
+        </div>
+    </div>
+
+    <!-- Overview Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>📋 Application Overview</h4>
+                </div>
+                <div class="card-body">
+                    <p>This Flask application follows the <strong>Model-View-Controller (MVC)</strong> pattern with a clear separation of concerns:</p>
+                    <ul>
+                        <li><strong>Models</strong> - Database tables and business logic</li>
+                        <li><strong>Views</strong> - Routes that handle HTTP requests</li>
+                        <li><strong>Templates</strong> - HTML pages that users see</li>
+                        <li><strong>Services</strong> - Business logic separate from routes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Structure Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>📁 Project Structure Explained</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Core Application Files</h5>
+                            <ul class="list-unstyled">
+                                <li><code>app.py</code> - Flask application factory</li>
+                                <li><code>config.py</code> - Environment configurations</li>
+                                <li><code>run.py</code> - Development server entry point</li>
+                                <li><code>requirements.txt</code> - Python dependencies</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Database & Data</h5>
+                            <ul class="list-unstyled">
+                                <li><code>models/</code> - Database models (User, Task, etc.)</li>
+                                <li><code>migrations/</code> - Database schema changes</li>
+                                <li><code>instance/</code> - SQLite database file</li>
+                                <li><code>scripts/seed.py</code> - Sample data creation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

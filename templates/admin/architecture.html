@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+
+{% block title %}Application Architecture - Pledge Tracker Mini{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2>🏗️ Application Architecture Guide</h2>
+            <p class="lead">Understanding how all the pieces fit together in our Flask application</p>
+        </div>
+    </div>
+
+    <!-- Overview Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>📋 Application Overview</h4>
+                </div>
+                <div class="card-body">
+                    <p>This Flask application follows the <strong>Model-View-Controller (MVC)</strong> pattern with a clear separation of concerns:</p>
+                    <ul>
+                        <li><strong>Models</strong> - Database tables and business logic</li>
+                        <li><strong>Views</strong> - Routes that handle HTTP requests</li>
+                        <li><strong>Templates</strong> - HTML pages that users see</li>
+                        <li><strong>Services</strong> - Business logic separate from routes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Structure Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>📁 Project Structure Explained</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Core Application Files</h5>
+                            <ul class="list-unstyled">
+                                <li><code>app.py</code> - Flask application factory</li>
+                                <li><code>config.py</code> - Environment configurations</li>
+                                <li><code>run.py</code> - Development server entry point</li>
+                                <li><code>requirements.txt</code> - Python dependencies</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Database & Data</h5>
+                            <ul class="list-unstyled">
+                                <li><code>models/</code> - Database models (User, Task, etc.)</li>
+                                <li><code>migrations/</code> - Database schema changes</li>
+                                <li><code>instance/</code> - SQLite database file</li>
+                                <li><code>scripts/seed.py</code> - Sample data creation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blueprints Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🔵 Blueprints - Organizing Routes</h4>
+                </div>
+                <div class="card-body">
+                    <p>Blueprints are Flask's way of organizing related routes into modules. Think of them as mini-applications within the main app:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title">🔐 Auth Blueprint</h5>
+                                    <p><strong>Purpose:</strong> User authentication</p>
+                                    <p><strong>Routes:</strong></p>
+                                    <ul>
+                                        <li><code>/auth/login</code> - User login</li>
+                                        <li><code>/auth/register</code> - User registration</li>
+                                        <li><code>/auth/logout</code> - User logout</li>
+                                    </ul>
+                                    <p><strong>Files:</strong></p>
+                                    <ul>
+                                        <li><code>auth/routes.py</code> - Route handlers</li>
+                                        <li><code>auth/forms.py</code> - Login/register forms</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title">👑 Admin Blueprint</h5>
+                                    <p><strong>Purpose:</strong> Administrative functions</p>
+                                    <p><strong>Routes:</strong></p>
+                                    <ul>
+                                        <li><code>/admin/</code> - Admin dashboard</li>
+                                        <li><code>/admin/tasks</code> - Task management</li>
+                                        <li><code>/admin/assign</code> - Task assignment</li>
+                                        <li><code>/admin/users</code> - User management</li>
+                                    </ul>
+                                    <p><strong>Files:</strong></p>
+                                    <ul>
+                                        <li><code>admin/routes.py</code> - Admin route handlers</li>
+                                        <li><code>admin/forms.py</code> - Admin forms</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title">🎓 Pledge Blueprint</h5>
+                                    <p><strong>Purpose:</strong> Pledge-facing features</p>
+                                    <p><strong>Routes:</strong></p>
+                                    <ul>
+                                        <li><code>/pledge/</code> - Pledge dashboard</li>
+                                        <li><code>/pledge/chats</code> - Coffee chat management</li>
+                                        <li><code>/pledge/tasks/&lt;id&gt;/update-status</code> - Task updates</li>
+                                    </ul>
+                                    <p><strong>Files:</strong></p>
+                                    <ul>
+                                        <li><code>pledge/routes.py</code> - Pledge route handlers</li>
+                                        <li><code>pledge/forms.py</code> - Pledge forms</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Models Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🗄️ Database Models</h4>
+                </div>
+                <div class="card-body">
+                    <p>Models represent database tables and define the structure of your data:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>User Model (<code>models/user.py</code>)</h5>
+                            <ul>
+                                <li><strong>Purpose:</strong> Store user information and authentication</li>
+                                <li><strong>Fields:</strong> id, name, email, password_hash, role, created_at</li>
+                                <li><strong>Methods:</strong> set_password(), check_password(), is_admin(), is_pledge()</li>
+                                <li><strong>Relationships:</strong> One-to-many with tasks and assignments</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>Task Model (<code>models/task.py</code>)</h5>
+                            <ul>
+                                <li><strong>Purpose:</strong> Store task templates</li>
+                                <li><strong>Fields:</strong> id, title, description, is_required, created_by, created_at</li>
+                                <li><strong>Relationships:</strong> Many-to-many with users through UserTask</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>UserTask Model (<code>models/user_task.py</code>)</h5>
+                            <ul>
+                                <li><strong>Purpose:</strong> Track task assignments and status</li>
+                                <li><strong>Fields:</strong> id, user_id, task_id, status, due_date, updated_at</li>
+                                <li><strong>Status Values:</strong> 'todo', 'in_progress', 'done'</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>CoffeeChat Model (<code>models/coffee_chat.py</code>)</h5>
+                            <ul>
+                                <li><strong>Purpose:</strong> Log coffee chat meetings</li>
+                                <li><strong>Fields:</strong> id, pledge_id, partner_name, date, notes, created_at</li>
+                                <li><strong>Relationships:</strong> Belongs to a pledge user</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🎨 Templates - The User Interface</h4>
+                </div>
+                <div class="card-body">
+                    <p>Templates are HTML files that use Jinja2 templating to create dynamic web pages:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>Base Template (<code>templates/base.html</code>)</h5>
+                            <ul>
+                                <li><strong>Purpose:</strong> Common layout for all pages</li>
+                                <li><strong>Contains:</strong> Navigation, Bootstrap CSS, flash messages</li>
+                                <li><strong>Blocks:</strong> Defines <code>{% raw %}{% block content %}{% endraw %}</code> for page content</li>
+                                <li><strong>Role-based nav:</strong> Shows different menus for admin vs pledge</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h5>Macros (<code>templates/macros.html</code>)</h5>
+                            <ul>
+                                <li><strong>Purpose:</strong> Reusable template components</li>
+                                <li><strong>Functions:</strong> Form rendering, status badges, flash messages</li>
+                                <li><strong>Usage:</strong> <code>{% raw %}{% from "macros.html" import render_field %}{% endraw %}</code></li>
+                                <li><strong>Benefits:</strong> DRY principle, consistent styling</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h5>Template Organization</h5>
+                            <ul>
+                                <li><code>auth/</code> - Login and registration pages</li>
+                                <li><code>admin/</code> - Admin dashboard and management</li>
+                                <li><code>pledge/</code> - Pledge dashboard and tasks</li>
+                                <li><code>chats/</code> - Coffee chat management</li>
+                                <li><code>errors/</code> - 404, 403 error pages</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>⚙️ Services - Business Logic</h4>
+                </div>
+                <div class="card-body">
+                    <p>Services contain business logic separate from routes, making code more testable and maintainable:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>TaskService (<code>services/task_service.py</code>)</h5>
+                            <ul>
+                                <li><strong>assign_task_to_user()</strong> - Assign task to user</li>
+                                <li><strong>update_task_status()</strong> - Change task status</li>
+                                <li><strong>get_user_task_stats()</strong> - Calculate user statistics</li>
+                                <li><strong>get_task_completion_stats()</strong> - Task completion metrics</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>UserService (<code>services/user_service.py</code>)</h5>
+                            <ul>
+                                <li><strong>create_user()</strong> - Create new user with hashed password</li>
+                                <li><strong>get_user_by_email()</strong> - Find user by email</li>
+                                <li><strong>get_user_task_summary()</strong> - User task overview</li>
+                                <li><strong>get_admin_dashboard_stats()</strong> - Admin statistics</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Flow Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🔄 Request Flow - How It All Works Together</h4>
+                </div>
+                <div class="card-body">
+                    <p>Here's what happens when a user clicks a button or visits a page:</p>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <h5>Example: Pledge Updates Task Status</h5>
+                            <ol>
+                                <li><strong>User clicks "Start" button</strong> on pledge dashboard</li>
+                                <li><strong>Browser sends POST request</strong> to <code>/pledge/tasks/1/update-status</code></li>
+                                <li><strong>Flask routes request</strong> to <code>pledge/routes.py:update_task_status()</code></li>
+                                <li><strong>Route validates CSRF token</strong> and user permissions</li>
+                                <li><strong>Route calls service method</strong> <code>TaskService.update_task_status()</code></li>
+                                <li><strong>Service updates database</strong> via SQLAlchemy model</li>
+                                <li><strong>Route redirects</strong> back to pledge dashboard</li>
+                                <li><strong>Template renders</strong> updated task status</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h5>Data Flow Diagram</h5>
+                            <div class="text-center">
+                                <code>
+                                Browser → Flask Route → Service → Model → Database<br>
+                                ↓<br>
+                                Template ← Route ← Service ← Model ← Database
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🔒 Security Features</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Authentication & Authorization</h5>
+                            <ul>
+                                <li><strong>Flask-Login:</strong> Session management</li>
+                                <li><strong>Password Hashing:</strong> Werkzeug security</li>
+                                <li><strong>Role-based Access:</strong> Admin vs Pledge permissions</li>
+                                <li><strong>Login Required:</strong> Protected routes</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>Form Security</h5>
+                            <ul>
+                                <li><strong>CSRF Protection:</strong> Flask-WTF tokens</li>
+                                <li><strong>Input Validation:</strong> WTForms validators</li>
+                                <li><strong>SQL Injection Prevention:</strong> SQLAlchemy ORM</li>
+                                <li><strong>XSS Protection:</strong> Jinja2 auto-escaping</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Development Tips -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>💡 Development Tips</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Adding New Features</h5>
+                            <ol>
+                                <li>Create model in <code>models/</code></li>
+                                <li>Add service methods in <code>services/</code></li>
+                                <li>Create routes in appropriate blueprint</li>
+                                <li>Create templates in <code>templates/</code></li>
+                                <li>Add forms in blueprint's <code>forms.py</code></li>
+                            </ol>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>Debugging Tips</h5>
+                            <ul>
+                                <li>Use <code>flask run --debug</code> for auto-reload</li>
+                                <li>Check browser developer tools for errors</li>
+                                <li>Look at Flask console output for server errors</li>
+                                <li>Use <code>print()</code> statements for debugging</li>
+                                <li>Check database with <code>flask shell</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_user_role_badge, render_task_status_badge %}
+
+{% block title %}Users - Pledge Tracker Mini{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Users</h2>
+    <a href="{{ url_for('admin.assign_tasks') }}" class="btn btn-primary">Assign Tasks</a>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">All Users</h5>
+            </div>
+            <div class="card-body">
+                {% if users %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Tasks Assigned</th>
+                                    <th>Completed</th>
+                                    <th>In Progress</th>
+                                    <th>To Do</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ user.name }}</strong>
+                                    </td>
+                                    <td>{{ user.email }}</td>
+                                    <td>{{ render_user_role_badge(user.role) }}</td>
+                                    <td>
+                                        {% set user_tasks = user.assigned_tasks.all() %}
+                                        <span class="badge bg-primary">{{ user_tasks|length }}</span>
+                                    </td>
+                                    <td>
+                                        {% set completed = user_tasks|selectattr('status', 'equalto', 'done')|list %}
+                                        <span class="badge bg-success">{{ completed|length }}</span>
+                                    </td>
+                                    <td>
+                                        {% set in_progress = user_tasks|selectattr('status', 'equalto', 'in_progress')|list %}
+                                        <span class="badge bg-warning">{{ in_progress|length }}</span>
+                                    </td>
+                                    <td>
+                                        {% set todo = user_tasks|selectattr('status', 'equalto', 'todo')|list %}
+                                        <span class="badge bg-secondary">{{ todo|length }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted">No users found.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

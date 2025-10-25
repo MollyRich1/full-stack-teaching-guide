@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}How This App Works - Pledge Tracker Mini{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2>🎓 Understanding Your Pledge Tracker</h2>
+            <p class="lead">Learn how this web application works behind the scenes</p>
+        </div>
+    </div>
+
+    <!-- What is a Web App Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🌐 What is a Web Application?</h4>
+                </div>
+                <div class="card-body">
+                    <p>A web application is like a restaurant where you (the user) are the customer:</p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>🍽️ You (The Customer)</h5>
+                            <ul>
+                                <li>Visit the website (enter the restaurant)</li>
+                                <li>Click buttons and fill forms (order food)</li>
+                                <li>See results on screen (receive your meal)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>👨‍🍳 The Kitchen (Backend)</h5>
+                            <ul>
+                                <li>Processes your requests (cooks your food)</li>
+                                <li>Stores and retrieves data (manages ingredients)</li>
+                                <li>Handles business logic (follows recipes)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>🍽️ The Waiter (Frontend)</h5>
+                            <ul>
+                                <li>Shows you the menu (displays web pages)</li>
+                                <li>Takes your order (handles forms)</li>
+                                <li>Brings your food (shows results)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How This App Works Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>⚙️ How This Pledge Tracker Works</h4>
+                </div>
+                <div class="card-body">
+                    <p>When you use this app, here's what happens behind the scenes:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>🔐 When You Log In</h5>
+                            <ol>
+                                <li>You enter your email and password</li>
+                                <li>The app checks if your credentials are correct</li>
+                                <li>If correct, it creates a "session" (like a wristband at an amusement park)</li>
+                                <li>It remembers you're logged in as you navigate the site</li>
+                                <li>It shows you the right dashboard based on your role (pledge vs admin)</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>📋 When You Update a Task</h5>
+                            <ol>
+                                <li>You click "Start" or "Complete" on a task</li>
+                                <li>The app checks you're logged in and have permission</li>
+                                <li>It updates the task status in the database</li>
+                                <li>It records when you made the change</li>
+                                <li>It shows you the updated task list</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Structure for Students Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>📁 The App's File Structure</h4>
+                </div>
+                <div class="card-body">
+                    <p>Think of the app like a house with different rooms for different purposes:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>🏠 The Main House (Core Files)</h5>
+                            <ul>
+                                <li><code>app.py</code> - The "main entrance" that starts everything</li>
+                                <li><code>config.py</code> - The "house rules" (settings)</li>
+                                <li><code>requirements.txt</code> - The "shopping list" (what we need to install)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>🏠 The Rooms (Folders)</h5>
+                            <ul>
+                                <li><code>models/</code> - The "filing cabinet" (database structure)</li>
+                                <li><code>templates/</code> - The "decorations" (how pages look)</li>
+                                <li><code>auth/</code> - The "security office" (login/logout)</li>
+                                <li><code>pledge/</code> - Your "personal room" (your features)</li>
+                                <li><code>admin/</code> - The "manager's office" (admin features)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates Explained Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🎨 Templates - How Pages Are Made</h4>
+                </div>
+                <div class="card-body">
+                    <p>Templates are like cookie cutters - they create consistent pages with your data:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>🍪 Base Template</h5>
+                            <p><code>templates/base.html</code> is like a cookie cutter that includes:</p>
+                            <ul>
+                                <li>Navigation menu (top of every page)</li>
+                                <li>Bootstrap styling (makes it look nice)</li>
+                                <li>Footer (bottom of every page)</li>
+                                <li>Flash messages (success/error notifications)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h5>📄 Your Dashboard</h5>
+                            <p><code>templates/pledge/dashboard.html</code> shows:</p>
+                            <ul>
+                                <li>Your assigned tasks</li>
+                                <li>Task status (To Do, In Progress, Done)</li>
+                                <li>Buttons to update task status</li>
+                                <li>Statistics about your progress</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h5>☕ Coffee Chats</h5>
+                            <p><code>templates/chats/</code> includes:</p>
+                            <ul>
+                                <li>List of your coffee chats</li>
+                                <li>Form to log new coffee chats</li>
+                                <li>Edit/delete existing chats</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Explained Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🗄️ The Database - Where Your Data Lives</h4>
+                </div>
+                <div class="card-body">
+                    <p>Think of the database like a digital filing cabinet with different folders:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>👤 User Folder</h5>
+                            <p>Stores information about everyone:</p>
+                            <ul>
+                                <li>Your name and email</li>
+                                <li>Your password (encrypted for security)</li>
+                                <li>Your role (pledge or admin)</li>
+                                <li>When you joined</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>📋 Task Folder</h5>
+                            <p>Stores all the tasks that can be assigned:</p>
+                            <ul>
+                                <li>Task title and description</li>
+                                <li>Whether it's required or optional</li>
+                                <li>Who created the task</li>
+                                <li>When it was created</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>🔗 Assignment Folder</h5>
+                            <p>Connects you to your tasks:</p>
+                            <ul>
+                                <li>Which tasks are assigned to you</li>
+                                <li>What status each task has</li>
+                                <li>When you last updated a task</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>☕ Coffee Chat Folder</h5>
+                            <p>Stores your coffee chat logs:</p>
+                            <ul>
+                                <li>Who you had coffee with</li>
+                                <li>When you met</li>
+                                <li>Any notes about the meeting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🔒 Security - Keeping Your Data Safe</h4>
+                </div>
+                <div class="card-body">
+                    <p>The app has several security features to protect your information:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>🔐 Password Protection</h5>
+                            <ul>
+                                <li>Your password is never stored in plain text</li>
+                                <li>It's encrypted using a secure algorithm</li>
+                                <li>Even the developers can't see your password</li>
+                                <li>Only you can log in with your password</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>🛡️ Access Control</h5>
+                            <ul>
+                                <li>You can only see your own tasks</li>
+                                <li>Pledges can't access admin features</li>
+                                <li>Admins can't see other users' passwords</li>
+                                <li>Forms are protected against malicious attacks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Path Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🎓 What You Can Learn From This App</h4>
+                </div>
+                <div class="card-body">
+                    <p>This application demonstrates many important programming concepts:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>🌐 Web Development</h5>
+                            <ul>
+                                <li>How websites work</li>
+                                <li>HTML and CSS styling</li>
+                                <li>User interfaces</li>
+                                <li>Forms and user input</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h5>💾 Database Concepts</h5>
+                            <ul>
+                                <li>Storing and retrieving data</li>
+                                <li>Relationships between data</li>
+                                <li>Data validation</li>
+                                <li>Database design</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h5>🔧 Programming Skills</h5>
+                            <ul>
+                                <li>Object-oriented programming</li>
+                                <li>Code organization</li>
+                                <li>Error handling</li>
+                                <li>Security best practices</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Try It Yourself Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🚀 Try It Yourself</h4>
+                </div>
+                <div class="card-body">
+                    <p>Want to understand how this works? Try these activities:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>🔍 Explore the Code</h5>
+                            <ol>
+                                <li>Look at the file structure in your code editor</li>
+                                <li>Open <code>templates/pledge/dashboard.html</code> to see how your page is made</li>
+                                <li>Check <code>models/user.py</code> to see how user data is stored</li>
+                                <li>Look at <code>pledge/routes.py</code> to see how your actions are handled</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>🛠️ Make Changes</h5>
+                            <ol>
+                                <li>Try changing the text in a template</li>
+                                <li>Add a new field to a form</li>
+                                <li>Modify the styling in <code>static/styles.css</code></li>
+                                <li>Add a new feature like task due dates</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_task_status_badge %}
+
+{% block title %}My Tasks - Pledge Tracker Mini{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Tasks</h2>
+    <div class="btn-group">
+        <a href="{{ url_for('pledge.coffee_chats') }}" class="btn btn-outline-primary">Coffee Chats</a>
+        <a href="{{ url_for('pledge.architecture') }}" class="btn btn-outline-info">📚 How This Works</a>
+    </div>
+</div>
+
+<!-- Task Statistics -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-secondary text-white">
+            <div class="card-body text-center">
+                <h4 class="card-title">{{ todo_tasks|length }}</h4>
+                <p class="card-text">To Do</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h4 class="card-title">{{ in_progress_tasks|length }}</h4>
+                <p class="card-text">In Progress</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h4 class="card-title">{{ done_tasks|length }}</h4>
+                <p class="card-text">Completed</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h4 class="card-title">{{ (todo_tasks|length + in_progress_tasks|length + done_tasks|length) }}</h4>
+                <p class="card-text">Total</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- To Do Tasks -->
+{% if todo_tasks %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">To Do</h5>
+            </div>
+            <div class="card-body">
+                {% for user_task in todo_tasks %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h6 class="card-title">{{ user_task.task.title }}</h6>
+                                <p class="card-text">{{ user_task.task.description }}</p>
+                                {% if user_task.task.is_required %}
+                                    <span class="badge bg-danger">Required</span>
+                                {% endif %}
+                            </div>
+                            <div class="ms-3">
+                                <form method="POST" action="{{ url_for('pledge.update_task_status', user_task_id=user_task.id) }}" style="display: inline;">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                    <input type="hidden" name="status" value="in_progress">
+                                    <button type="submit" class="btn btn-warning btn-sm">Start</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- In Progress Tasks -->
+{% if in_progress_tasks %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">In Progress</h5>
+            </div>
+            <div class="card-body">
+                {% for user_task in in_progress_tasks %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h6 class="card-title">{{ user_task.task.title }}</h6>
+                                <p class="card-text">{{ user_task.task.description }}</p>
+                                {% if user_task.task.is_required %}
+                                    <span class="badge bg-danger">Required</span>
+                                {% endif %}
+                            </div>
+                            <div class="ms-3">
+                                <form method="POST" action="{{ url_for('pledge.update_task_status', user_task_id=user_task.id) }}" style="display: inline;">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                    <input type="hidden" name="status" value="done">
+                                    <button type="submit" class="btn btn-success btn-sm">Complete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Completed Tasks -->
+{% if done_tasks %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Completed</h5>
+            </div>
+            <div class="card-body">
+                {% for user_task in done_tasks %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h6 class="card-title">{{ user_task.task.title }}</h6>
+                                <p class="card-text">{{ user_task.task.description }}</p>
+                                {% if user_task.task.is_required %}
+                                    <span class="badge bg-danger">Required</span>
+                                {% endif %}
+                                <small class="text-muted">Completed on {{ user_task.updated_at.strftime('%Y-%m-%d') }}</small>
+                            </div>
+                            <div class="ms-3">
+                                <span class="badge bg-success">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- No Tasks Message -->
+{% if not todo_tasks and not in_progress_tasks and not done_tasks %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <h5 class="card-title">No Tasks Assigned</h5>
+                <p class="card-text text-muted">You don't have any tasks assigned yet. Check back later!</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

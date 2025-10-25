@@ -1,0 +1,77 @@
+<!--
+Macros for common template patterns.
+
+This file contains Jinja2 macros for reusable template components
+like form rendering, flash messages, and common UI elements.
+-->
+
+{% macro render_field(field, label_class="form-label", input_class="form-control") %}
+<!-- Render form field with Bootstrap styling -->
+<div class="mb-3">
+    {{ field.label(class=label_class) }}
+    {{ field(class=input_class) }}
+    {% if field.errors %}
+        <div class="text-danger">
+            {% for error in field.errors %}
+                <small>{{ error }}</small>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endmacro %}
+
+{% macro render_checkbox(field, label_class="form-check-label", input_class="form-check-input") %}
+<!-- Render checkbox field with Bootstrap styling -->
+<div class="form-check mb-3">
+    {{ field(class=input_class) }}
+    {{ field.label(class=label_class) }}
+    {% if field.errors %}
+        <div class="text-danger">
+            {% for error in field.errors %}
+                <small>{{ error }}</small>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endmacro %}
+
+{% macro render_submit_button(button_text="Submit", button_class="btn btn-primary") %}
+<!-- Render submit button with Bootstrap styling -->
+<div class="mb-3">
+    <button type="submit" class="{{ button_class }}">{{ button_text }}</button>
+</div>
+{% endmacro %}
+
+{% macro render_task_status_badge(status) %}
+<!-- Render task status badge with appropriate color -->
+{% if status == 'done' %}
+    <span class="badge bg-success">Completed</span>
+{% elif status == 'in_progress' %}
+    <span class="badge bg-warning">In Progress</span>
+{% else %}
+    <span class="badge bg-secondary">To Do</span>
+{% endif %}
+{% endmacro %}
+
+{% macro render_user_role_badge(role) %}
+<!-- Render user role badge with appropriate color -->
+{% if role == 'admin' %}
+    <span class="badge bg-danger">Admin</span>
+{% else %}
+    <span class="badge bg-info">Pledge</span>
+{% endif %}
+{% endmacro %}
+
+{% macro render_flash_messages() %}
+<!-- Render flash messages with Bootstrap alerts -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+{% endmacro %}
