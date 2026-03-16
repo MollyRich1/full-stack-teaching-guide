@@ -64,10 +64,14 @@ Browser → Flask App → Database → Template → Response
    flask db upgrade
    ```
 
+   uv run flask db upgrade
+
 4. **Seed Sample Data**
    ```bash
    python scripts/seed.py
    ```
+
+   uv run python scripts/seed.py
 
 5. **Run Development Server**
    ```bash

@@ -27,46 +27,43 @@ help:
 # Set up development environment
 setup:
 	@echo "Setting up development environment..."
-	python -m venv venv
-	@echo "Virtual environment created. Activate it with: source venv/bin/activate"
-	@echo "Then run: pip install -r requirements.txt"
+	uv sync
+	@echo "Virtual environment created and dependencies installed."
 	@echo "Copy env.example to .env and configure your settings"
 
 # Run development server
 run:
 	@echo "Starting development server..."
-	flask run --debug
+	uv run flask run --debug
 
 # Run tests
 test:
 	@echo "Running tests..."
-	pytest -v
+	uv run pytest -v
 
 # Run linting
 lint:
 	@echo "Running code linting..."
-	@echo "Note: Install flake8 or black for linting"
-	@echo "pip install flake8 black"
-	@echo "flake8 ."
-	@echo "black ."
+	uv run flake8 .
+	uv run black .
 
 # Seed database with sample data
 seed:
 	@echo "Seeding database with sample data..."
-	python scripts/seed.py
+	uv run python scripts/seed.py
 
 # Database operations
 db-init:
 	@echo "Initializing database migrations..."
-	flask db init
+	uv run flask db init
 
 db-migrate:
 	@echo "Creating new migration..."
-	flask db migrate -m "Auto migration"
+	uv run flask db migrate -m "Auto migration"
 
 db-upgrade:
 	@echo "Applying database migrations..."
-	flask db upgrade
+	uv run flask db upgrade
 
 # Clean up temporary files
 clean:
@@ -85,10 +82,8 @@ dev-setup: setup
 	@echo "Full development setup complete!"
 	@echo ""
 	@echo "Next steps:"
-	@echo "1. Activate virtual environment: source venv/bin/activate"
-	@echo "2. Install dependencies: pip install -r requirements.txt"
-	@echo "3. Copy environment file: cp env.example .env"
-	@echo "4. Initialize database: make db-init"
-	@echo "5. Apply migrations: make db-upgrade"
-	@echo "6. Seed database: make seed"
-	@echo "7. Run development server: make run"
+	@echo "1. Copy environment file: cp env.example .env"
+	@echo "2. Initialize database: make db-init"
+	@echo "3. Apply migrations: make db-upgrade"
+	@echo "4. Seed database: make seed"
+	@echo "5. Run development server: make run"

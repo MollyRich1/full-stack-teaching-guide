@@ -1,0 +1,1823 @@
+{% extends "base.html" %}
+
+{% block title %}Web Dev Essentials — Pledge Tracker Mini{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <!-- Page Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>Web Dev Essentials</h2>
+      <p class="lead text-muted">Learn the building blocks of web development using your Pledge Tracker</p>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       1. HTML Essentials
+       ================================================================ -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="mb-0">HTML — Structure</h4>
+        </div>
+        <div class="card-body">
+
+          <p>
+            HTML (HyperText Markup Language) is the skeleton of every web page. It tells the browser
+            <em>what</em> to show — headings, paragraphs, buttons, forms, and more. Every page you
+            have ever visited is built on HTML. When you open <code>templates/pledge/dashboard.html</code>
+            in this project, that is an HTML file (with a little Jinja2 sprinkled in).
+          </p>
+
+          <!-- ── 1. Page Structure ─────────────────────────────────── -->
+          <h5 class="mt-4">1. How a Page Is Structured</h5>
+          <p>
+            Every HTML document follows the same skeleton. There are four pieces you will see at the
+            top of every file:
+          </p>
+          <ul>
+            <li><code>&lt;!DOCTYPE html&gt;</code> — tells the browser "this is modern HTML5." Always the very first line.</li>
+            <li><code>&lt;html&gt;</code> — the root element that wraps everything else on the page.</li>
+            <li><code>&lt;head&gt;</code> — invisible to the visitor; holds the page title, links to CSS files, and other metadata.</li>
+            <li><code>&lt;body&gt;</code> — everything the visitor actually sees lives here: text, buttons, forms, images.</li>
+          </ul>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Pledge Tracker&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Welcome, Pledge!&lt;/h1&gt;
+    &lt;p&gt;Here are your tasks for this week.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+          <!-- ── 2. Tags, Elements, Nesting ────────────────────────── -->
+          <h5 class="mt-4">2. Tags, Elements, and Nesting</h5>
+          <p>
+            An <strong>element</strong> is made up of an <strong>opening tag</strong>, some content,
+            and a <strong>closing tag</strong>. The closing tag has a forward-slash before the name.
+            Some elements are <strong>self-closing</strong> — they have no content and no separate
+            closing tag.
+          </p>
+          <p>
+            Elements can be placed <strong>inside</strong> other elements. This is called
+            <strong>nesting</strong>. Indentation is not required by the browser, but it makes your
+            code much easier to read — so use it consistently.
+          </p>
+<pre><code>&lt;!-- Opening and closing tag with content in between --&gt;
+&lt;p&gt;Complete new member orientation by Friday.&lt;/p&gt;
+
+&lt;!-- Self-closing tag — no content, no closing tag --&gt;
+&lt;input type="text" placeholder="Search tasks..."&gt;
+&lt;img src="logo.png" alt="Pledge Tracker logo"&gt;
+
+&lt;!-- Nesting: a card that contains a heading and a paragraph --&gt;
+&lt;div class="task-card"&gt;
+  &lt;h5&gt;Complete new member orientation&lt;/h5&gt;
+  &lt;p&gt;Meet with chapter president and fill out the welcome form.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+          <!-- ── 3. Common Text / Content Tags ─────────────────────── -->
+          <h5 class="mt-4">3. Common Text and Content Tags</h5>
+          <p>
+            These are the building blocks for displaying text and adding visual emphasis:
+          </p>
+          <ul>
+            <li><code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> — headings, from largest (<code>h1</code>) to smallest (<code>h6</code>). Use one <code>h1</code> per page.</li>
+            <li><code>&lt;p&gt;</code> — a paragraph. Always use this for blocks of body text.</li>
+            <li><code>&lt;span&gt;</code> — an inline wrapper with no default visual effect; useful for targeting a word or phrase with CSS or JavaScript.</li>
+            <li><code>&lt;strong&gt;</code> — bold text that also signals importance to screen readers.</li>
+            <li><code>&lt;em&gt;</code> — italic text that signals emphasis.</li>
+            <li><code>&lt;br&gt;</code> — a line break (self-closing). Use sparingly — prefer CSS spacing.</li>
+            <li><code>&lt;hr&gt;</code> — a horizontal rule (dividing line).</li>
+            <li><code>&lt;!-- ... --&gt;</code> — a comment; the browser ignores it entirely. Great for leaving notes in your code.</li>
+          </ul>
+<pre><code>&lt;h1&gt;Pledge Tracker&lt;/h1&gt;
+&lt;h2&gt;My Tasks&lt;/h2&gt;
+
+&lt;p&gt;
+  You have &lt;strong&gt;3 tasks&lt;/strong&gt; remaining this week.
+  Don't forget the &lt;em&gt;required&lt;/em&gt; ones!
+&lt;/p&gt;
+
+&lt;p&gt;Status: &lt;span class="badge"&gt;To Do&lt;/span&gt;&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;!-- This text only shows up in source code, not on the page --&gt;
+&lt;p&gt;First line.&lt;br&gt;Second line, no extra paragraph.&lt;/p&gt;</code></pre>
+
+          <!-- ── 4. Container / Layout Tags ─────────────────────────── -->
+          <h5 class="mt-4">4. Container and Layout Tags</h5>
+          <p>
+            These tags group other elements together so you can position and style them as a unit.
+            Most of them have no visible appearance on their own — their power comes from the CSS
+            you attach to them.
+          </p>
+          <ul>
+            <li><code>&lt;div&gt;</code> — a generic block-level container. The workhorse of layout.</li>
+            <li><code>&lt;section&gt;</code> — a thematic grouping of content (e.g., a "To Do" section and a "Completed" section).</li>
+            <li><code>&lt;header&gt;</code> — the top part of the page or a card, typically containing a logo or title.</li>
+            <li><code>&lt;nav&gt;</code> — navigation links (the sidebar or top bar in this app).</li>
+            <li><code>&lt;main&gt;</code> — the primary content of the page. Use once per page.</li>
+            <li><code>&lt;footer&gt;</code> — the bottom of the page, often containing copyright or contact info.</li>
+          </ul>
+<pre><code>&lt;header&gt;
+  &lt;h1&gt;Pledge Tracker&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;
+    &lt;a href="/logout"&gt;Log Out&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;To Do&lt;/h2&gt;
+    &lt;div class="task-card"&gt;
+      &lt;h5&gt;Complete new member orientation&lt;/h5&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;Completed&lt;/h2&gt;
+    &lt;!-- completed tasks go here --&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Pledge Tracker Mini &amp;copy; 2025&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+          <!-- ── 5. Attributes ──────────────────────────────────────── -->
+          <h5 class="mt-4">5. Attributes</h5>
+          <p>
+            Attributes are written inside the opening tag and give the browser (or your JavaScript)
+            extra information about an element. The format is always
+            <code>attribute-name="value"</code>.
+          </p>
+          <ul>
+            <li><code>id</code> — a unique name for one specific element on the page. JavaScript uses this to find the element: <code>document.getElementById('task-title')</code>.</li>
+            <li><code>class</code> — a reusable label you can share across many elements. CSS targets classes with a dot: <code>.task-card { ... }</code>.</li>
+            <li><code>href</code> — the URL a link points to (used on <code>&lt;a&gt;</code> tags).</li>
+            <li><code>src</code> — the path to an image or script file.</li>
+            <li><code>alt</code> — a text description of an image, shown when the image fails to load and read aloud by screen readers.</li>
+            <li><code>type</code> — on an <code>&lt;input&gt;</code>, controls what kind of data it accepts: <code>text</code>, <code>password</code>, <code>checkbox</code>, <code>submit</code>, etc.</li>
+            <li><code>placeholder</code> — the faint hint text shown inside an empty input field.</li>
+            <li><code>value</code> — the pre-filled (or submitted) value of an input.</li>
+            <li><code>name</code> — used on form fields; this is the key sent to the server when the form is submitted (e.g., <code>name="email"</code> means the server receives <code>email=...</code>).</li>
+          </ul>
+<pre><code>&lt;!-- id is unique; class can be shared across many elements --&gt;
+&lt;div id="task-42" class="task-card task-card-required"&gt;
+  &lt;span id="task-42-title"&gt;Complete new member orientation&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- href on a link; alt on an image --&gt;
+&lt;a href="/dashboard"&gt;Back to Dashboard&lt;/a&gt;
+&lt;img src="/static/logo.png" alt="Pledge Tracker logo"&gt;
+
+&lt;!-- type, placeholder, name, and value on inputs --&gt;
+&lt;input type="text"     name="username"  placeholder="Your name"&gt;
+&lt;input type="password" name="password"  placeholder="Password"&gt;
+&lt;input type="checkbox" name="completed" value="yes"&gt;
+&lt;input type="submit"   value="Log In"&gt;</code></pre>
+
+          <!-- ── 6. Links and Images ─────────────────────────────────── -->
+          <h5 class="mt-4">6. Links and Images</h5>
+          <p>
+            Links use <code>&lt;a&gt;</code> (short for "anchor") and images use <code>&lt;img&gt;</code>.
+            Both rely on a URL to know where to look. A URL can be <strong>absolute</strong>
+            (full address starting with <code>http</code>) or <strong>relative</strong>
+            (a path relative to the current file).
+          </p>
+<pre><code>&lt;!-- Absolute URL — links to a page on a different website --&gt;
+&lt;a href="https://umich.edu"&gt;University of Michigan&lt;/a&gt;
+
+&lt;!-- Relative URL — links to another page in this same app --&gt;
+&lt;a href="/dashboard"&gt;My Tasks&lt;/a&gt;
+&lt;a href="/logout"&gt;Log Out&lt;/a&gt;
+
+&lt;!-- Image with a relative path into the static folder --&gt;
+&lt;img src="/static/images/chapter-logo.png" alt="Chapter logo" width="80"&gt;
+
+&lt;!-- Open the link in a new browser tab --&gt;
+&lt;a href="https://flask.palletsprojects.com" target="_blank"&gt;Flask Docs&lt;/a&gt;</code></pre>
+
+          <!-- ── 7. Lists ───────────────────────────────────────────── -->
+          <h5 class="mt-4">7. Lists</h5>
+          <p>
+            HTML has two types of lists. An <strong>unordered list</strong> (<code>&lt;ul&gt;</code>)
+            uses bullet points. An <strong>ordered list</strong> (<code>&lt;ol&gt;</code>) uses
+            numbers. Either way, each item inside is wrapped in an <code>&lt;li&gt;</code>
+            (list item) tag.
+          </p>
+<pre><code>&lt;!-- Unordered list — good for a set of tasks with no rank --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Complete new member orientation&lt;/li&gt;
+  &lt;li&gt;Attend weekly chapter meeting&lt;/li&gt;
+  &lt;li&gt;Submit community service hours&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered list — good for step-by-step instructions --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Clone the repository&lt;/li&gt;
+  &lt;li&gt;Run &lt;code&gt;uv sync&lt;/code&gt;&lt;/li&gt;
+  &lt;li&gt;Run &lt;code&gt;flask run&lt;/code&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+          <!-- ── 8. Forms ───────────────────────────────────────────── -->
+          <h5 class="mt-4">8. Forms</h5>
+          <p>
+            Forms collect input from the user and send it to the server. The
+            <code>&lt;form&gt;</code> element has two key attributes:
+          </p>
+          <ul>
+            <li><code>action</code> — the URL the data is sent to (e.g., <code>/login</code>).</li>
+            <li><code>method</code> — how it is sent. <code>GET</code> appends data to the URL (fine for searches); <code>POST</code> sends it in the request body (required for passwords).</li>
+          </ul>
+          <p>Inside a form you will use several elements:</p>
+          <ul>
+            <li><code>&lt;label&gt;</code> — a visible description for an input. Link it to the input using a matching <code>for</code> and <code>id</code> pair so clicking the label focuses the input.</li>
+            <li><code>&lt;input&gt;</code> — a single-line text field, checkbox, radio button, or submit button, depending on its <code>type</code>.</li>
+            <li><code>&lt;textarea&gt;</code> — a multi-line text box, useful for longer notes.</li>
+            <li><code>&lt;select&gt;</code> and <code>&lt;option&gt;</code> — a dropdown menu.</li>
+            <li><code>&lt;button&gt;</code> — a clickable button. Inside a form, <code>type="submit"</code> sends the form; <code>type="button"</code> does nothing by default (useful for JavaScript).</li>
+          </ul>
+<pre><code>&lt;form action="/login" method="POST"&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="text" id="email" name="email" placeholder="you@umich.edu"&gt;
+
+  &lt;label for="password"&gt;Password&lt;/label&gt;
+  &lt;input type="password" id="password" name="password" placeholder="Enter password"&gt;
+
+  &lt;label for="status"&gt;Task Status&lt;/label&gt;
+  &lt;select id="status" name="status"&gt;
+    &lt;option value="todo"&gt;To Do&lt;/option&gt;
+    &lt;option value="in_progress"&gt;In Progress&lt;/option&gt;
+    &lt;option value="done"&gt;Done&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="notes"&gt;Notes&lt;/label&gt;
+  &lt;textarea id="notes" name="notes" placeholder="Any comments..."&gt;&lt;/textarea&gt;
+
+  &lt;label&gt;
+    &lt;input type="checkbox" name="is_required" value="yes"&gt; Mark as Required
+  &lt;/label&gt;
+
+  &lt;button type="submit"&gt;Log In&lt;/button&gt;
+  &lt;button type="button" onclick="clearForm()"&gt;Clear&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+          <p class="mt-2">
+            In this app, <code>templates/auth/login.html</code> is a real login form using exactly
+            this pattern. Open it to see how the <code>action</code> points to a Flask route and
+            how the CSRF token hidden input protects the form.
+          </p>
+
+          <!-- ── 9. Connecting CSS and JS ───────────────────────────── -->
+          <h5 class="mt-4">9. Connecting CSS and JavaScript</h5>
+          <p>
+            HTML is the skeleton, but it needs CSS for style and JavaScript for behavior. You
+            connect them using two special tags:
+          </p>
+          <ul>
+            <li>
+              <code>&lt;link rel="stylesheet" href="..."&gt;</code> goes inside <code>&lt;head&gt;</code>.
+              The browser loads and applies the CSS file before painting anything on screen.
+            </li>
+            <li>
+              <code>&lt;script src="..."&gt;&lt;/script&gt;</code> goes just before <code>&lt;/body&gt;</code>.
+              Placing it at the bottom ensures the HTML elements exist before your JavaScript tries
+              to find them.
+            </li>
+          </ul>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Pledge Tracker&lt;/title&gt;
+
+    &lt;!-- Load Bootstrap CSS from a CDN --&gt;
+    &lt;link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"&gt;
+
+    &lt;!-- Load our own custom styles --&gt;
+    &lt;link rel="stylesheet" href="/static/styles.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+
+    &lt;h1&gt;Pledge Tracker&lt;/h1&gt;
+
+    &lt;!-- JavaScript goes here, right before the closing body tag --&gt;
+    &lt;script src="/static/js/challenges.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <p class="mt-2">
+            This app's <code>templates/base.html</code> uses exactly this pattern — scroll to the
+            <code>&lt;head&gt;</code> and the bottom of <code>&lt;body&gt;</code> to see it in
+            action.
+          </p>
+
+          <!-- ── 10. Jinja2 Preview ─────────────────────────────────── -->
+          <h5 class="mt-4">10. Jinja2 — HTML with Superpowers</h5>
+          <p>
+            So far, every HTML example above is <em>static</em> — it shows the same thing every
+            time. In this app, the server uses <strong>Jinja2 templating</strong> to inject real
+            data into the HTML before sending it to the browser. You write mostly normal HTML, but
+            you add special Jinja tags that the server replaces with actual values.
+          </p>
+          <p>There are two main Jinja2 constructs to know right now:</p>
+          <ul>
+            <li><code>{{ "{{" }} variable {{ "}}" }}</code> — double curly braces output a value (e.g., a pledge's name or task count).</li>
+            <li><code>{{ "{%" }} block_tag {{ "%}" }}</code> — curly brace plus percent sign controls logic (loops, conditionals, template inheritance).</li>
+          </ul>
+          <p>
+            For example, Flask passes a list of tasks to the template, and Jinja loops over them
+            to produce one <code>&lt;div&gt;</code> per task — no copy-pasting required:
+          </p>
+<pre><code>&lt;!-- templates/pledge/dashboard.html (simplified) --&gt;
+
+&lt;!-- Jinja for loop: one task-card div is rendered per task --&gt;
+&lt;!-- {% for user_task in todo_tasks %} --&gt;
+  &lt;div class="task-card"&gt;
+    &lt;h5&gt;&lt;!-- {{ user_task.task.title }} --&gt;&lt;/h5&gt;
+    &lt;p&gt;&lt;!-- {{ user_task.task.description }} --&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;!-- {% endfor %} --&gt;</code></pre>
+          <p class="mt-2">
+            Open <code>templates/pledge/dashboard.html</code> to see the real version of this
+            pattern with full Jinja2 syntax. You will notice it looks almost identical to regular
+            HTML — that is the point. Jinja2 extends HTML; it does not replace it.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       2. CSS Essentials
+       ================================================================ -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="mb-0">CSS — Style</h4>
+        </div>
+        <div class="card-body">
+
+          <p>
+            CSS (Cascading Style Sheets) controls <em>how</em> things look — colors, sizes,
+            spacing, layout, and more. If HTML is the skeleton of a page, CSS is the skin and
+            clothing. You write <strong>rules</strong>, where each rule says
+            <em>which elements to target</em> (the <strong>selector</strong>) and
+            <em>what to change about them</em> (the <strong>declarations</strong>).
+          </p>
+
+          <!-- ── 2.1 How CSS connects to HTML ──────────────────────────── -->
+          <h5 class="mt-4">1. How CSS connects to HTML</h5>
+          <p>
+            There are three ways to attach CSS to an HTML page. They all work, but they have
+            very different trade-offs.
+          </p>
+          <p>
+            <strong>Option A — Inline styles</strong> put the CSS directly on the element using
+            a <code>style</code> attribute. This is the quickest way to try something, but it
+            becomes impossible to maintain as the project grows — every element needs its own
+            copy of the same style.
+          </p>
+<pre><code>&lt;!-- Inline: easy to write, hard to maintain --&gt;
+&lt;span style="color: #198754; font-weight: bold;"&gt;Done&lt;/span&gt;</code></pre>
+
+          <p class="mt-3">
+            <strong>Option B — A <code>&lt;style&gt;</code> tag</strong> inside the HTML file
+            lets you write CSS rules in one place for that page. Better than inline, but the
+            styles can only be used by that one page.
+          </p>
+<pre><code>&lt;style&gt;
+  .status-done {
+      color: #198754;
+      font-weight: bold;
+  }
+&lt;/style&gt;</code></pre>
+
+          <p class="mt-3">
+            <strong>Option C — External stylesheet (best practice)</strong>. Write all your CSS
+            in a separate <code>.css</code> file and link it from every page. One change in
+            that file instantly updates every page in the app. This is exactly how the Pledge
+            Tracker works: <code>static/styles.css</code> is linked in
+            <code>templates/base.html</code>.
+          </p>
+<pre><code>&lt;!-- Inside &lt;head&gt; in base.html --&gt;
+&lt;link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"&gt;</code></pre>
+
+          <p class="mt-3">
+            <strong>The Cascade</strong> is the "C" in CSS. When multiple rules target the same
+            element, the browser decides which one wins. The rough priority order, from lowest
+            to highest, is: browser defaults → external stylesheet → <code>&lt;style&gt;</code>
+            tag → inline <code>style</code> attribute. More specific selectors (explained next)
+            also beat less specific ones. External stylesheets are best practice because they
+            give you a single, predictable place to manage styles without fighting the cascade.
+          </p>
+
+          <!-- ── 2.2 Selectors ─────────────────────────────────────────── -->
+          <h5 class="mt-4">2. Selectors</h5>
+          <p>
+            A selector tells CSS which HTML elements a rule applies to. Here are the five you
+            will use most often.
+          </p>
+<pre><code>/* Element selector — targets EVERY &lt;p&gt; on the page */
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Class selector — targets any element with class="task-card" */
+.task-card {
+    background-color: white;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+/* ID selector — targets the ONE element with id="login-btn" */
+#login-btn {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Descendant selector — targets &lt;h5&gt; only when inside .card */
+.card h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Combining selectors — a &lt;span&gt; that also has class "badge" */
+span.badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}</code></pre>
+
+          <p class="mt-3">
+            <strong>Specificity in plain English:</strong> the browser scores how "specific"
+            each selector is. An ID selector (<code>#login-btn</code>) beats a class selector
+            (<code>.btn</code>), which beats an element selector (<code>button</code>). When two
+            rules have the same score, the one that appears <em>later</em> in the file wins.
+            If you ever add a rule and it seems to have no effect, specificity is usually the
+            reason — check whether a more specific rule is overriding yours.
+          </p>
+
+          <!-- ── 2.3 Box Model ─────────────────────────────────────────── -->
+          <h5 class="mt-4">3. The Box Model</h5>
+          <p>
+            Every HTML element is a rectangular box. That box is made of four nested layers,
+            from inside to outside:
+          </p>
+          <ol>
+            <li><strong>Content</strong> — the actual text, image, or child elements.</li>
+            <li><strong>Padding</strong> — transparent space <em>inside</em> the border,
+                between the content and the edge of the box. Background color fills this area.</li>
+            <li><strong>Border</strong> — a visible (or invisible) line around the padding.</li>
+            <li><strong>Margin</strong> — transparent space <em>outside</em> the border,
+                separating this element from its neighbors. Background color does NOT fill here.</li>
+          </ol>
+<pre><code>/*
+  Visual diagram of the box model for a task card:
+
+  +----------------------------------------------+
+  |                   MARGIN                     |
+  |  +----------------------------------------+  |
+  |  |               BORDER                   |  |
+  |  |  +----------------------------------+  |  |
+  |  |  |            PADDING               |  |  |
+  |  |  |  +----------------------------+  |  |  |
+  |  |  |  |         CONTENT            |  |  |  |
+  |  |  |  |  Complete orientation      |  |  |  |
+  |  |  |  +----------------------------+  |  |  |
+  |  |  +----------------------------------+  |  |
+  |  +----------------------------------------+  |
+  +----------------------------------------------+
+*/
+
+.task-card {
+    padding: 1rem;            /* space inside, around the content */
+    margin-bottom: 0.75rem;   /* space outside, below the card    */
+    border: 1px solid #dee2e6;
+}</code></pre>
+
+          <p class="mt-3">
+            By default, <code>width</code> and <code>height</code> only set the size of the
+            <em>content</em> box — padding and border are added on top, making elements larger
+            than you expect. Setting <code>box-sizing: border-box</code> changes this so that
+            <code>width</code> includes padding and border. Most modern projects (including
+            Bootstrap) apply this globally.
+          </p>
+<pre><code>/* Apply border-box to everything — a common reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Now this card is exactly 400px wide, including padding and border */
+.task-card {
+    box-sizing: border-box;
+    width: 400px;
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+}</code></pre>
+
+          <!-- ── 2.4 Common Properties ──────────────────────────────────── -->
+          <h5 class="mt-4">4. Common properties</h5>
+          <p>
+            These are the CSS properties you will reach for most often when styling the Pledge
+            Tracker.
+          </p>
+<pre><code>.task-card {
+    /* ── Text ─────────────────────────────── */
+    color: #212529;              /* text color                          */
+    font-size: 1rem;             /* size of the text                    */
+    font-weight: 600;            /* boldness: 400 = normal, 700 = bold  */
+    font-family: 'Segoe UI', sans-serif; /* typeface                    */
+    text-decoration: none;       /* remove underline from links         */
+
+    /* ── Background ───────────────────────── */
+    background-color: white;     /* fill color behind the content       */
+
+    /* ── Box ──────────────────────────────── */
+    border: 1px solid #dee2e6;   /* width, style, color                 */
+    border-radius: 0.5rem;       /* round the corners                   */
+    width: 100%;                 /* stretch to fill the parent          */
+    max-width: 600px;            /* but never wider than 600 px         */
+    height: auto;                /* let content decide the height       */
+
+    /* ── Transparency ─────────────────────── */
+    opacity: 0.6;                /* 0 = invisible, 1 = fully visible    */
+}</code></pre>
+
+          <!-- ── 2.5 Units ─────────────────────────────────────────────── -->
+          <h5 class="mt-4">5. Units</h5>
+          <p>
+            CSS lets you express sizes in many units. Picking the right unit makes your layout
+            flexible and accessible.
+          </p>
+<pre><code>/* px — fixed pixels. Precise, but does not scale with user font preferences. */
+.badge { font-size: 12px; }
+
+/* rem — relative to the ROOT font size (usually 16 px).
+   1rem = 16 px by default. Great for font sizes and spacing because it
+   respects the user's browser text-size setting. */
+.task-card { padding: 1rem; margin-bottom: 0.5rem; }
+
+/* % — percentage of the PARENT element's size.
+   Useful for widths so elements resize with their container. */
+.task-card { width: 100%; }   /* always full width of its parent */
+
+/* em — relative to the CURRENT element's font size.
+   Handy for padding that should scale with text size. */
+.btn { padding: 0.5em 1em; }
+
+/* vh / vw — percentage of the VIEWPORT (the visible browser window).
+   100vh = the full height of the screen. Good for hero sections or
+   full-screen overlays. */
+.login-page { min-height: 100vh; }</code></pre>
+
+          <p class="mt-3">
+            <strong>Rule of thumb:</strong> use <code>rem</code> for font sizes and most
+            spacing; use <code>%</code> or <code>max-width</code> for widths; reserve
+            <code>px</code> for borders and fine-grained details; use <code>vh</code>/<code>vw</code>
+            only for full-screen effects.
+          </p>
+
+          <!-- ── 2.6 Display and Flexbox ───────────────────────────────── -->
+          <h5 class="mt-4">6. Display and Flexbox layout</h5>
+          <p>
+            The <code>display</code> property controls how an element participates in the page
+            flow. The three most common values before Flexbox are:
+          </p>
+          <ul>
+            <li><strong><code>block</code></strong> — the element takes up the full width
+                available and starts on its own line. Examples: <code>&lt;div&gt;</code>,
+                <code>&lt;p&gt;</code>, <code>&lt;h5&gt;</code>.</li>
+            <li><strong><code>inline</code></strong> — the element sits in the text flow and
+                only takes as much width as its content. You cannot set <code>width</code> or
+                <code>height</code>. Examples: <code>&lt;span&gt;</code>,
+                <code>&lt;a&gt;</code>.</li>
+            <li><strong><code>inline-block</code></strong> — sits in the text flow like
+                <code>inline</code> but respects <code>width</code> and <code>height</code>.
+                Useful for buttons and badges.</li>
+          </ul>
+<pre><code>/* Make the status label sit next to text, not below it */
+.status-label {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+}</code></pre>
+
+          <p class="mt-3">
+            <strong>Flexbox</strong> is a powerful layout system for arranging child elements
+            in a row or column. You put <code>display: flex</code> on the <em>parent</em>
+            (the "flex container") and the children ("flex items") line up automatically.
+          </p>
+<pre><code>/* ── Flex container ──────────────────────────────────────────── */
+.task-row {
+    display: flex;              /* turn on Flexbox for this element's children */
+    flex-direction: row;        /* lay children LEFT → RIGHT (default)        */
+    justify-content: space-between; /* spread items along the main axis       */
+    align-items: center;        /* center items on the cross axis (vertically) */
+    gap: 0.75rem;               /* space between each child                   */
+    flex-wrap: wrap;            /* let children wrap to the next line if needed */
+}
+
+/* ── Flex items ──────────────────────────────────────────────── */
+.task-title {
+    flex: 1;   /* grow to fill all remaining space in the row */
+}
+
+.task-badge {
+    flex: 0;   /* do not grow — stay exactly as wide as its content */
+}
+
+/* Stack cards in a column instead of a row */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}</code></pre>
+
+          <p class="mt-3">
+            <strong>Common <code>justify-content</code> values:</strong>
+            <code>flex-start</code> (default, pack left),
+            <code>flex-end</code> (pack right),
+            <code>center</code>,
+            <code>space-between</code> (first item at start, last at end, rest evenly spaced),
+            <code>space-around</code>.
+            <strong>Common <code>align-items</code> values:</strong>
+            <code>stretch</code> (default), <code>center</code>, <code>flex-start</code>,
+            <code>flex-end</code>.
+          </p>
+
+          <!-- ── 2.7 Positioning ───────────────────────────────────────── -->
+          <h5 class="mt-4">7. Positioning</h5>
+          <p>
+            The <code>position</code> property lets you take an element out of the normal page
+            flow and place it exactly where you want. There are four values to know.
+          </p>
+<pre><code>/* static — the default. Element sits in the normal document flow.
+   top/left/right/bottom have no effect. */
+.task-card { position: static; }
+
+/* relative — stays in the normal flow but you can NUDGE it with
+   top/left/right/bottom. Also creates a positioning context for
+   absolute children. */
+.task-card {
+    position: relative;
+    top: 4px;   /* shift 4 px down from where it would normally sit */
+}
+
+/* absolute — removed from the normal flow entirely. Positioned
+   relative to the nearest ancestor with position: relative.
+   Classic use: a badge pinned to the top-right corner of a card. */
+.task-card {
+    position: relative; /* establishes the reference point */
+}
+.priority-badge {
+    position: absolute;
+    top: -8px;          /* 8 px above the top edge of .task-card */
+    right: -8px;        /* 8 px outside the right edge            */
+    background: #dc3545;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* fixed — removed from flow and positioned relative to the VIEWPORT.
+   Stays in place even when the user scrolls. Good for sticky navbars
+   or "back to top" buttons. */
+.sticky-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100; /* stack above other elements */
+}</code></pre>
+
+          <!-- ── 2.8 Pseudo-classes and Pseudo-elements ────────────────── -->
+          <h5 class="mt-4">8. Pseudo-classes and pseudo-elements</h5>
+          <p>
+            <strong>Pseudo-classes</strong> target an element only when it is in a particular
+            <em>state</em>. You write them with a single colon after the selector.
+          </p>
+<pre><code>/* :hover — user's mouse is over the element */
+.task-row:hover {
+    background-color: #f8f9fa;
+    cursor: pointer;
+}
+
+/* :focus — element has keyboard/input focus (great for accessibility) */
+.login-input:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+
+/* :nth-child() — target every other row for a zebra-stripe table */
+.pledge-row:nth-child(even) {
+    background-color: #f8f9fa;
+}</code></pre>
+
+          <p class="mt-3">
+            <strong>Pseudo-elements</strong> let you insert content or style a specific part of
+            an element without adding extra HTML. You write them with a double colon.
+          </p>
+<pre><code>/* ::before — insert decorative content before the element's content */
+.status-in-progress::before {
+    content: "⏳ ";  /* the browser renders this text before the real text */
+}
+
+/* ::after — insert content after */
+.required-field::after {
+    content: " *";
+    color: #dc3545;
+}</code></pre>
+
+          <!-- ── 2.9 Responsive Design ──────────────────────────────────── -->
+          <h5 class="mt-4">9. Responsive design and media queries</h5>
+          <p>
+            A responsive design looks good on any screen size — desktop, tablet, and phone.
+            The main tool for this is the <strong>media query</strong>, which applies a block of
+            CSS rules only when a condition is met (like the screen being narrower than a
+            certain width).
+          </p>
+<pre><code>/* Base styles — written for MOBILE first (narrow screens).
+   This is called "mobile-first" design. */
+.task-row {
+    display: flex;
+    flex-direction: column;  /* stack items vertically on small screens */
+    gap: 0.5rem;
+}
+
+/* @media — expand the layout when the screen is wide enough */
+@media (min-width: 768px) {
+    .task-row {
+        flex-direction: row;    /* side by side on tablet/desktop */
+        align-items: center;
+    }
+}
+
+/* You can also go the other direction: start with desktop, then
+   override for small screens with max-width. */
+@media (max-width: 576px) {
+    .card-body {
+        padding: 0.75rem;   /* less padding on very small screens */
+    }
+}</code></pre>
+
+          <p class="mt-3">
+            <strong>Bootstrap and custom CSS work together.</strong> Bootstrap's grid classes
+            (<code>col-md-6</code>, <code>col-lg-4</code>) already handle column layout at
+            different breakpoints. You can layer your own <code>@media</code> queries on top
+            for fine-grained control. The Pledge Tracker already does this — see the
+            <code>@media (max-width: 768px)</code> block at the bottom of
+            <code>static/styles.css</code>.
+          </p>
+
+          <!-- ── 2.10 Real App Tie-in ──────────────────────────────────── -->
+          <h5 class="mt-4">10. Real app tie-in — see it in your code</h5>
+          <p>
+            Open <code>static/styles.css</code> and find these classes. They show every concept
+            from this section applied to the Pledge Tracker:
+          </p>
+          <ul>
+            <li>
+              <code>.status-todo</code>, <code>.status-in-progress</code>,
+              <code>.status-done</code> — three rules that each set <code>color</code> to
+              a different value. The class is toggled by Jinja2 on the server, changing how a
+              task status label looks without any JavaScript.
+            </li>
+            <li>
+              <code>.card</code> — uses <code>box-shadow</code>, <code>border-radius</code>,
+              and <code>border: none</code> to create the clean card look you see across the
+              app.
+            </li>
+            <li>
+              <code>.status-transition</code> — uses <code>transition: all 0.3s ease</code>
+              to animate any property change smoothly, which you will use in the challenges.
+            </li>
+            <li>
+              <code>.loading</code> — combines <code>opacity: 0.6</code> and
+              <code>pointer-events: none</code> to grey out and disable a card while a server
+              request is in flight.
+            </li>
+            <li>
+              Bootstrap utility classes you already see in the templates —
+              <code>d-flex</code>, <code>align-items-center</code>, <code>gap-2</code>,
+              <code>mt-4</code>, <code>text-muted</code> — are Bootstrap's own Flexbox and
+              spacing helpers. They are shortcuts for the CSS properties covered above. You
+              can always fall back to writing your own rule in <code>styles.css</code> when
+              Bootstrap does not have exactly what you need.
+            </li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       3. JavaScript + The DOM
+       ================================================================ -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="mb-0">JavaScript + The DOM — Behavior</h4>
+        </div>
+        <div class="card-body">
+
+          <!-- ── 3.1 What JavaScript is ── -->
+          <h5 class="mt-2">1. What JavaScript Is</h5>
+          <p>
+            HTML gives a page <em>structure</em>, CSS gives it <em>style</em>, and
+            <strong>JavaScript (JS)</strong> gives it <em>behavior</em>. JS is a programming
+            language that runs directly inside the browser — you do not need to install
+            anything extra. Every major browser (Chrome, Firefox, Safari, Edge) already
+            understands it.
+          </p>
+          <p>
+            The fastest way to try JS is the <strong>browser console</strong>. Open it with
+            <kbd>F12</kbd> (or <kbd>Cmd + Option + J</kbd> on Mac), then click the
+            <em>Console</em> tab. Type any expression and press <kbd>Enter</kbd> to run it
+            immediately. Try <code>1 + 2</code> or <code>alert('Hello, pledge!')</code>.
+          </p>
+          <p>
+            In your Pledge Tracker project, JS files live in <code>static/js/</code> and are
+            loaded at the bottom of <code>templates/base.html</code> with a
+            <code>&lt;script src="..."&gt;</code> tag.
+          </p>
+
+          <!-- ── 3.2 Variables and data types ── -->
+          <h5 class="mt-4">2. Variables and Data Types</h5>
+          <p>
+            A <strong>variable</strong> is a named container that holds a value. In JS you
+            create one with <code>var</code>, <code>let</code>, or <code>const</code>:
+          </p>
+          <ul>
+            <li><code>var</code> — the original keyword; works everywhere in the function it is declared in.</li>
+            <li><code>let</code> — modern replacement for <code>var</code>; limited to the nearest block <code>{}</code>.</li>
+            <li><code>const</code> — like <code>let</code> but the variable cannot be reassigned after creation.</li>
+          </ul>
+          <p>JS has several built-in <strong>data types</strong>:</p>
+<pre><code>// String — text wrapped in quotes
+var taskTitle = 'Complete new member orientation';
+
+// Number — integers and decimals alike
+var taskCount = 7;
+var completionRate = 0.85;
+
+// Boolean — true or false
+var isActive = true;
+var isDone = false;
+
+// Array — an ordered list of values
+var pledgeNames = ['Alex Johnson', 'Maria Garcia', 'Chris Lee'];
+
+// Object — key/value pairs describing one thing
+var pledge = { name: 'Alex Johnson', tasks: 5, active: true };
+
+// typeof tells you what kind of value you have
+typeof taskTitle   // "string"
+typeof taskCount   // "number"
+typeof isActive    // "boolean"
+typeof pledgeNames // "object"  (arrays are objects in JS)</code></pre>
+
+          <!-- ── 3.3 Operators and expressions ── -->
+          <h5 class="mt-4">3. Operators and Expressions</h5>
+          <p>
+            An <strong>expression</strong> is any piece of code that produces a value.
+            <strong>Operators</strong> combine values into new ones:
+          </p>
+<pre><code>// Arithmetic
+var total     = 3 + 4;      // 7
+var remaining = 10 - 3;     // 7
+var doubled   = 4 * 2;      // 8
+var half      = 10 / 2;     // 5
+
+// String concatenation — joining text with +
+var greeting = 'Hello, ' + pledge.name + '!';
+// 'Hello, Alex Johnson!'
+
+// Comparison — always use === (strict equality, checks type too)
+5 === 5        // true
+5 === '5'      // false — number vs string, not the same
+5 !== 6        // true
+taskCount &gt; 3  // true
+taskCount &lt;= 7 // true
+
+// Logical — combine boolean values
+isActive &amp;&amp; taskCount &gt; 0   // true AND true = true
+isDone   || isActive          // false OR true = true
+!isDone                       // NOT false = true</code></pre>
+
+          <!-- ── 3.4 Conditionals ── -->
+          <h5 class="mt-4">4. Conditionals</h5>
+          <p>
+            Conditionals let your code make decisions. The most common form is
+            <code>if / else if / else</code>:
+          </p>
+<pre><code>var taskCount = 5;
+
+if (taskCount === 0) {
+    console.log('No tasks assigned yet.');
+} else if (taskCount &lt; 3) {
+    console.log('Almost there!');
+} else {
+    console.log('Plenty of tasks to do.');
+}
+// Logs: "Plenty of tasks to do."
+
+// Ternary operator — a compact one-liner for simple true/false choices
+// condition ? valueIfTrue : valueIfFalse
+var statusLabel = isActive ? 'Active' : 'Inactive';
+// If isActive is true, statusLabel = 'Active'; otherwise 'Inactive'</code></pre>
+
+          <!-- ── 3.5 Loops ── -->
+          <h5 class="mt-4">5. Loops</h5>
+          <p>
+            Loops let you repeat code without rewriting it. Use a <code>for</code> loop when
+            you know in advance how many times to repeat. Use <code>forEach</code> when you
+            want to do something for every item in an array.
+          </p>
+<pre><code>var pledgeNames = ['Alex Johnson', 'Maria Garcia', 'Chris Lee'];
+
+// for loop — a counter variable (i) starts at 0 and counts up
+for (var i = 0; i &lt; pledgeNames.length; i++) {
+    console.log(pledgeNames[i]);
+}
+// Logs each name in order
+
+// forEach — shorter and reads more like plain English
+pledgeNames.forEach(function (name) {
+    console.log(name);
+});
+// Same result — pick whichever feels clearer to you</code></pre>
+
+          <!-- ── 3.6 Functions ── -->
+          <h5 class="mt-4">6. Functions</h5>
+          <p>
+            A <strong>function</strong> is a reusable block of code. You
+            <em>declare</em> it once and <em>call</em> it whenever you need it.
+            Functions can accept <strong>parameters</strong> (inputs) and
+            <strong>return</strong> a value (output).
+          </p>
+<pre><code>// Declaring a named function
+function getStatusLabel(isActive) {
+    if (isActive) {
+        return 'Active';
+    }
+    return 'Inactive';
+}
+
+// Calling the function
+var label = getStatusLabel(true);
+console.log(label); // 'Active'
+
+// Anonymous function — a function without a name, stored in a variable
+var greetPledge = function (name) {
+    return 'Welcome, ' + name + '!';
+};
+
+console.log(greetPledge('Alex Johnson')); // 'Welcome, Alex Johnson!'
+
+// Anonymous functions are also passed directly as arguments
+// (you will see this constantly with event listeners)</code></pre>
+
+          <!-- ── 3.7 What the DOM is ── -->
+          <h5 class="mt-4">7. What the DOM Is</h5>
+          <p>
+            When the browser loads an HTML file it parses every tag and builds a
+            <strong>tree</strong> of objects in memory. That tree is called the
+            <strong>DOM</strong> (Document Object Model). Each HTML element becomes a
+            <em>node</em> in the tree, and nodes can have children, siblings, and parents —
+            just like a family tree.
+          </p>
+          <p>
+            JS can reach into that tree at any time to <em>read</em> content, <em>change</em>
+            text or styles, <em>add</em> new elements, or <em>remove</em> existing ones — all
+            without reloading the page. That is how the Pledge Tracker can flip a task badge
+            from "To Do" to "Done" the instant a checkbox is ticked.
+          </p>
+<pre><code>&lt;!-- This HTML... --&gt;
+&lt;div id="task-card"&gt;
+  &lt;span id="task-title"&gt;Complete new member orientation&lt;/span&gt;
+  &lt;span id="task-badge"&gt;To Do&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- ...becomes a tree in the browser:
+  document
+    └─ div#task-card
+         ├─ span#task-title
+         └─ span#task-badge
+--&gt;</code></pre>
+
+          <!-- ── 3.8 Selecting elements ── -->
+          <h5 class="mt-4">8. Selecting Elements</h5>
+          <p>
+            Before you can change something on the page you need to <em>select</em> it — grab
+            a reference to the node you want. There are three main ways:
+          </p>
+          <ul>
+            <li>
+              <code>document.getElementById('id')</code> — the fastest option; returns the
+              single element whose <code>id</code> attribute matches. Use this when you have an id.
+            </li>
+            <li>
+              <code>document.querySelector('css-selector')</code> — accepts any CSS selector
+              (<code>'#id'</code>, <code>'.class'</code>, <code>'input[type="checkbox"]'</code>,
+              etc.) and returns the <em>first</em> match.
+            </li>
+            <li>
+              <code>document.querySelectorAll('css-selector')</code> — same as above but
+              returns <em>all</em> matching elements as a list you can loop over.
+            </li>
+          </ul>
+<pre><code>// By id — direct and fast
+var badge = document.getElementById('task-badge');
+
+// By class — returns the first element with class "task-card"
+var firstCard = document.querySelector('.task-card');
+
+// By attribute — useful for form inputs
+var emailField = document.querySelector('input[type="email"]');
+
+// All cards at once — returns a NodeList (works like an array)
+var allCards = document.querySelectorAll('.task-card');
+allCards.forEach(function (card) {
+    console.log(card.textContent);
+});</code></pre>
+
+          <!-- ── 3.9 Reading and writing the DOM ── -->
+          <h5 class="mt-4">9. Reading and Writing the DOM</h5>
+          <p>
+            Once you have a reference to an element you can read or change its content,
+            attributes, and inline styles:
+          </p>
+<pre><code>var titleEl    = document.getElementById('task-title');
+var emailInput = document.getElementById('email');
+
+// textContent — the raw text inside an element (no HTML tags)
+console.log(titleEl.textContent);       // 'Complete new member orientation'
+titleEl.textContent = 'Updated task';   // changes the visible text
+
+// innerHTML — the HTML markup inside an element (use with care)
+titleEl.innerHTML = '&lt;strong&gt;Updated task&lt;/strong&gt;';
+
+// value — reads/sets the current text typed into an &lt;input&gt;
+console.log(emailInput.value);          // whatever the user typed
+emailInput.value = '';                  // clear the field
+
+// getAttribute / setAttribute — read or write any HTML attribute
+var link = document.querySelector('a');
+console.log(link.getAttribute('href')); // e.g. '/dashboard'
+link.setAttribute('href', '/pledge/list');
+
+// style.property — apply inline CSS directly (camelCase property names)
+titleEl.style.color      = '#198754';   // green text
+titleEl.style.fontWeight = 'bold';</code></pre>
+
+          <!-- ── 3.10 Modifying classes ── -->
+          <h5 class="mt-4">10. Modifying Classes</h5>
+          <p>
+            The cleanest way to change an element's appearance is to add or remove a CSS
+            class — the styles live in your stylesheet and JS simply flips the class on or
+            off. The <code>classList</code> property gives you four methods for this:
+          </p>
+<pre><code>var card  = document.getElementById('task-card');
+var title = document.getElementById('task-title');
+var badge = document.getElementById('task-badge');
+
+// add — attach a class
+card.classList.add('task-done');         // card turns green
+title.classList.add('task-title-done'); // text gets strikethrough
+badge.classList.add('badge-done');      // badge turns green
+
+// remove — detach a class
+card.classList.remove('task-done');
+
+// toggle — adds if absent, removes if present (perfect for checkboxes)
+card.classList.toggle('task-done');
+
+// contains — check whether a class is currently applied (returns true/false)
+if (badge.classList.contains('badge-done')) {
+    console.log('Task is complete!');
+}</code></pre>
+
+          <!-- ── 3.11 Creating and inserting elements ── -->
+          <h5 class="mt-4">11. Creating and Inserting Elements</h5>
+          <p>
+            Sometimes you need to add brand-new elements to the page — for example,
+            appending a new task card to the list. There are two common approaches:
+          </p>
+          <ul>
+            <li>
+              <strong><code>document.createElement()</code> + <code>.appendChild()</code></strong>
+              — build one element at a time and attach it. Safer and more explicit, but more verbose.
+            </li>
+            <li>
+              <strong><code>.innerHTML = '...'</code></strong> — write a whole block of HTML
+              as a string and drop it in. Great for bulk updates, but it destroys any existing
+              content inside the element, and inserting user-supplied text directly opens a
+              security risk called XSS.
+            </li>
+          </ul>
+<pre><code>var taskList = document.getElementById('task-list');
+
+// --- Approach 1: createElement + appendChild ---
+var newCard = document.createElement('div');
+newCard.classList.add('task-card');
+newCard.textContent = 'Attend weekly meeting';
+taskList.appendChild(newCard);
+// The new div now appears at the bottom of #task-list
+
+// --- Approach 2: innerHTML bulk update (re-renders the whole list) ---
+var tasks = ['Attend weekly meeting', 'Study pledge handbook', 'Complete orientation'];
+taskList.innerHTML = tasks.map(function (t) {
+    return '&lt;div class="task-card"&gt;' + t + '&lt;/div&gt;';
+}).join('');
+// Quick and readable — but replaces all existing children</code></pre>
+
+          <!-- ── 3.12 Events and event listeners ── -->
+          <h5 class="mt-4">12. Events and Event Listeners</h5>
+          <p>
+            An <strong>event</strong> is something that happens in the browser — a click, a
+            keystroke, a form submission. An <strong>event listener</strong> is a function
+            you attach to an element so that your code runs whenever that event fires.
+          </p>
+          <p>
+            <code>addEventListener(type, fn)</code> takes two arguments: the event type as a
+            string, and the function to call. JS automatically passes an <strong>event
+            object</strong> (<code>e</code>) into that function, which carries useful details
+            about what happened.
+          </p>
+<pre><code>var checkbox = document.getElementById('task-checkbox');
+var card     = document.getElementById('task-card');
+
+// 'change' fires when a checkbox or &lt;select&gt; value changes
+checkbox.addEventListener('change', function (e) {
+    card.classList.toggle('task-done', checkbox.checked);
+    // e.target is the element that triggered the event (the checkbox here)
+    console.log('Checked:', e.target.checked);
+});
+
+// 'click' fires when the user clicks any element
+var btn = document.getElementById('mark-done-btn');
+btn.addEventListener('click', function () {
+    card.classList.add('task-done');
+});
+
+// 'input' fires on every keystroke inside a text field
+var searchInput = document.getElementById('search');
+searchInput.addEventListener('input', function () {
+    console.log('Searching for:', searchInput.value);
+});
+
+// 'submit' fires when a &lt;form&gt; is submitted
+// e.preventDefault() stops the browser from reloading the page
+var loginForm = document.getElementById('login-form');
+loginForm.addEventListener('submit', function (e) {
+    e.preventDefault(); // keep the page in place while JS validates
+    console.log('Form submitted!');
+});
+
+// 'DOMContentLoaded' fires once the HTML is fully parsed
+// Use it to guarantee the DOM is ready before you query elements
+document.addEventListener('DOMContentLoaded', function () {
+    console.log('Page is ready. Safe to select elements now.');
+});</code></pre>
+          <p class="mt-3">
+            <strong>Common event types at a glance:</strong>
+            <code>'click'</code> — element clicked;
+            <code>'input'</code> — text field content changed;
+            <code>'change'</code> — checkbox or select value changed;
+            <code>'submit'</code> — form submitted;
+            <code>'DOMContentLoaded'</code> — page fully parsed.
+          </p>
+
+          <!-- ── 3.13 Working with forms ── -->
+          <h5 class="mt-4">13. Working with Forms</h5>
+          <p>
+            Forms are central to the Pledge Tracker — the login page, the task creation
+            form, and the filter bar are all forms. The key skills are: reading the current
+            input value, preventing the default full-page reload, and showing inline feedback
+            without leaving the page.
+          </p>
+<pre><code>var form          = document.getElementById('login-form');
+var emailInput    = document.getElementById('email');
+var passwordInput = document.getElementById('password');
+var emailError    = document.getElementById('email-error');
+
+form.addEventListener('submit', function (e) {
+    e.preventDefault(); // stop the browser from navigating away
+
+    var email    = emailInput.value;    // read what the user typed
+    var password = passwordInput.value;
+
+    // Validate — check that the email ends with @umich.edu
+    if (!email.includes('@umich.edu')) {
+        emailError.textContent   = 'Must use a @umich.edu address.';
+        emailError.style.display = 'block';  // make the error visible
+        return; // stop here — do not proceed if invalid
+    }
+
+    // Validation passed — clear any old error message
+    emailError.textContent   = '';
+    emailError.style.display = 'none';
+
+    // At this point you would normally send data to the server
+    console.log('Logging in as:', email);
+});</code></pre>
+
+          <!-- ── 3.14 Arrays in practice ── -->
+          <h5 class="mt-4">14. Arrays in Practice</h5>
+          <p>
+            JavaScript arrays come with powerful built-in methods. Four you will use
+            constantly in the Pledge Tracker are <code>filter</code>, <code>map</code>,
+            <code>sort</code>, and <code>forEach</code>:
+          </p>
+          <ul>
+            <li><code>.filter(fn)</code> — returns a <em>new</em> array containing only the items where <code>fn</code> returns <code>true</code>.</li>
+            <li><code>.map(fn)</code> — returns a new array where each item has been <em>transformed</em> by <code>fn</code>.</li>
+            <li><code>.sort(fn)</code> — sorts <em>in place</em> (modifies the original); use <code>.slice().sort()</code> to avoid mutating the source array.</li>
+            <li><code>.forEach(fn)</code> — runs <code>fn</code> for every item; does not return a new array.</li>
+          </ul>
+<pre><code>var pledges = [
+    { name: 'Alex Johnson',  tasks: 5, active: true  },
+    { name: 'Maria Garcia',  tasks: 3, active: false },
+    { name: 'Chris Lee',     tasks: 7, active: true  },
+    { name: 'Taylor Smith',  tasks: 2, active: true  },
+];
+
+// filter — keep only active pledges
+var activePledges = pledges.filter(function (p) {
+    return p.active === true;
+});
+// [{name:'Alex Johnson',...}, {name:'Chris Lee',...}, {name:'Taylor Smith',...}]
+
+// filter — search by name (case-insensitive)
+var query   = 'chris';
+var results = pledges.filter(function (p) {
+    return p.name.toLowerCase().includes(query);
+});
+// [{name:'Chris Lee', tasks:7, active:true}]
+
+// map — turn each pledge object into an HTML string
+var htmlItems = pledges.map(function (p) {
+    return '&lt;li&gt;' + p.name + ' — ' + p.tasks + ' tasks&lt;/li&gt;';
+});
+document.getElementById('pledge-list').innerHTML = htmlItems.join('');
+
+// sort — alphabetically (non-mutating via .slice())
+var sorted = pledges.slice().sort(function (a, b) {
+    return a.name.localeCompare(b.name);
+});
+
+// sort — by task count, highest first
+var byTasks = pledges.slice().sort(function (a, b) {
+    return b.tasks - a.tasks; // positive result means b comes first
+});
+
+// forEach — log every pledge name
+pledges.forEach(function (p) {
+    console.log(p.name);
+});</code></pre>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Challenge 1 — Task Card Status Toggle (Easy)
+       ================================================================ -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="challenge-block difficulty-easy">
+        <div class="card-header d-flex align-items-center gap-2 p-3">
+          <span class="badge badge-easy">Easy</span>
+          <h5 class="mb-0">Challenge 1 — Task Card Status Toggle</h5>
+        </div>
+        <div class="card-body p-3">
+          <p>
+            When a pledge marks a task complete, the card should turn green and the title should
+            get a strikethrough. This uses <strong>DOM manipulation</strong>,
+            <strong>event listeners</strong>, and <strong>CSS class toggling</strong>.
+          </p>
+          <p class="text-muted small">
+            The right CSS classes already exist in the scaffold — but the code is adding the
+            wrong class names. Find the three wrong class names and fix them.
+          </p>
+
+          <div class="challenge-split">
+            <!-- Left: Ace Editor -->
+            <div>
+              <label class="form-label fw-semibold small text-muted">Your Code (JavaScript)</label>
+              <div id="editor-1" class="code-editor"></div>
+              <div class="challenge-controls">
+                <button class="btn btn-primary btn-sm"
+                        onclick="runChallenge('1', htmlScaffold1, cssScaffold1)">Run Code</button>
+                <button class="btn btn-outline-secondary btn-sm" id="solution-btn-1"
+                        onclick="showSolution('1')">Show Solution</button>
+                <button class="btn btn-outline-danger btn-sm"
+                        onclick="resetChallenge('1')">Reset</button>
+              </div>
+              <div class="challenge-error" id="error-1"></div>
+            </div>
+            <!-- Right: output iframe -->
+            <div>
+              <label class="form-label fw-semibold small text-muted">Output</label>
+              <iframe id="output-1" sandbox="allow-scripts"
+                      class="challenge-output" title="Challenge 1 output"></iframe>
+            </div>
+          </div>
+
+          <!-- Hidden seed textarea — starter code read by initChallenge -->
+          <div style="display:none">
+            <textarea id="seed-1">var checkbox = document.getElementById('task-checkbox');
+var card     = document.getElementById('task-card');
+var title    = document.getElementById('task-title');
+var badge    = document.getElementById('task-badge');
+
+checkbox.addEventListener('change', function () {
+    if (checkbox.checked) {
+        card.classList.add('completed');     // BUG: wrong class name
+        title.classList.add('completed');    // BUG: wrong class name
+        badge.classList.add('completed');    // BUG: wrong class name
+    } else {
+        card.classList.remove('completed');  // BUG: wrong class name
+        title.classList.remove('completed'); // BUG: wrong class name
+        badge.classList.remove('completed'); // BUG: wrong class name
+    }
+});</textarea>
+          </div>
+
+          <!-- Solution panel (hidden until student clicks Show Solution) -->
+          <div class="solution-panel" id="solution-1">
+            <h6 class="fw-semibold text-muted mt-3">Solution</h6>
+            <pre><code>var checkbox = document.getElementById('task-checkbox');
+var card     = document.getElementById('task-card');
+var title    = document.getElementById('task-title');
+var badge    = document.getElementById('task-badge');
+
+checkbox.addEventListener('change', function () {
+    if (checkbox.checked) {
+        card.classList.add('task-done');
+        title.classList.add('task-title-done');
+        badge.classList.add('badge-done');
+    } else {
+        card.classList.remove('task-done');
+        title.classList.remove('task-title-done');
+        badge.classList.remove('badge-done');
+    }
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Challenge 2 — Login Form Validation (Moderate)
+       ================================================================ -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="challenge-block difficulty-moderate">
+        <div class="card-header d-flex align-items-center gap-2 p-3">
+          <span class="badge badge-moderate">Moderate</span>
+          <h5 class="mb-0">Challenge 2 — Login Form Validation</h5>
+        </div>
+        <div class="card-body p-3">
+          <p>
+            Before sending login data to the server, the browser should verify that the email
+            ends in <code>@umich.edu</code> and the password is at least 8 characters. If either
+            check fails, an inline error should appear beneath the field. This uses
+            <strong>string methods</strong>, <strong>conditional logic</strong>, and
+            <strong>inline DOM feedback</strong>.
+          </p>
+          <p class="text-muted small">
+            There are three bugs: one in the email condition, one in the password length check,
+            and one where error divs are detected but never made visible.
+          </p>
+
+          <div class="challenge-split">
+            <div>
+              <label class="form-label fw-semibold small text-muted">Your Code (JavaScript)</label>
+              <div id="editor-2" class="code-editor"></div>
+              <div class="challenge-controls">
+                <button class="btn btn-primary btn-sm"
+                        onclick="runChallenge('2', htmlScaffold2, cssScaffold2)">Run Code</button>
+                <button class="btn btn-outline-secondary btn-sm" id="solution-btn-2"
+                        onclick="showSolution('2')">Show Solution</button>
+                <button class="btn btn-outline-danger btn-sm"
+                        onclick="resetChallenge('2')">Reset</button>
+              </div>
+              <div class="challenge-error" id="error-2"></div>
+            </div>
+            <div>
+              <label class="form-label fw-semibold small text-muted">Output</label>
+              <iframe id="output-2" sandbox="allow-scripts"
+                      class="challenge-output" title="Challenge 2 output"></iframe>
+            </div>
+          </div>
+
+          <div style="display:none">
+            <textarea id="seed-2">var form          = document.getElementById('login-form');
+var emailInput    = document.getElementById('email');
+var passwordInput = document.getElementById('password');
+var emailError    = document.getElementById('email-error');
+var passwordError = document.getElementById('password-error');
+var successMsg    = document.getElementById('success-msg');
+
+form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true;
+
+    // BUG 1: condition is inverted — this triggers for valid emails
+    if (emailInput.value.includes('@umich.edu')) {
+        emailError.textContent = 'Must use a @umich.edu email address.';
+        // BUG 3: error div is never made visible (missing style.display = 'block')
+        valid = false;
+    } else {
+        emailError.textContent = '';
+        emailError.style.display = 'none';
+    }
+
+    // BUG 2: should be < 8, not >= 3
+    if (passwordInput.value.length >= 3) {
+        passwordError.textContent = 'Password must be at least 8 characters.';
+        // BUG 3: same issue — error div never shown
+        valid = false;
+    } else {
+        passwordError.textContent = '';
+        passwordError.style.display = 'none';
+    }
+
+    if (valid) {
+        successMsg.style.display = 'block';
+    }
+});</textarea>
+          </div>
+
+          <div class="solution-panel" id="solution-2">
+            <h6 class="fw-semibold text-muted mt-3">Solution</h6>
+            <pre><code>var form          = document.getElementById('login-form');
+var emailInput    = document.getElementById('email');
+var passwordInput = document.getElementById('password');
+var emailError    = document.getElementById('email-error');
+var passwordError = document.getElementById('password-error');
+var successMsg    = document.getElementById('success-msg');
+
+form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true;
+
+    if (!emailInput.value.includes('@umich.edu')) {
+        emailError.textContent = 'Must use a @umich.edu email address.';
+        emailError.style.display = 'block';
+        valid = false;
+    } else {
+        emailError.textContent = '';
+        emailError.style.display = 'none';
+    }
+
+    if (passwordInput.value.length &lt; 8) {
+        passwordError.textContent = 'Password must be at least 8 characters.';
+        passwordError.style.display = 'block';
+        valid = false;
+    } else {
+        passwordError.textContent = '';
+        passwordError.style.display = 'none';
+    }
+
+    if (valid) {
+        successMsg.style.display = 'block';
+    }
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Challenge 3 — Dashboard Filter + Sort (Hard)
+       ================================================================ -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="challenge-block difficulty-hard">
+        <div class="card-header d-flex align-items-center gap-2 p-3">
+          <span class="badge badge-hard">Hard</span>
+          <h5 class="mb-0">Challenge 3 — Pledge Dashboard Filter + Sort</h5>
+        </div>
+        <div class="card-body p-3">
+          <p>
+            A pledge dashboard shows a list of pledges from a hardcoded array. Implement a
+            search bar that filters by name in real time, a dropdown that sorts by task count or
+            alphabetically, and a checkbox that toggles showing only active pledges. This uses
+            <strong>array methods</strong> (<code>filter</code>, <code>sort</code>,
+            <code>slice</code>), <strong>re-rendering the DOM</strong> from a data array, and
+            <strong>multiple interacting UI states</strong>.
+          </p>
+          <p class="text-muted small">
+            <code>getFiltered()</code> and <code>getSorted()</code> are stubs that return the
+            input list unchanged. Implement both functions. Use <code>.slice()</code> before
+            sorting to avoid mutating the original array.
+          </p>
+
+          <div class="challenge-split">
+            <div>
+              <label class="form-label fw-semibold small text-muted">Your Code (JavaScript)</label>
+              <div id="editor-3" class="code-editor"></div>
+              <div class="challenge-controls">
+                <button class="btn btn-primary btn-sm"
+                        onclick="runChallenge('3', htmlScaffold3, cssScaffold3)">Run Code</button>
+                <button class="btn btn-outline-secondary btn-sm" id="solution-btn-3"
+                        onclick="showSolution('3')">Show Solution</button>
+                <button class="btn btn-outline-danger btn-sm"
+                        onclick="resetChallenge('3')">Reset</button>
+              </div>
+              <div class="challenge-error" id="error-3"></div>
+            </div>
+            <div>
+              <label class="form-label fw-semibold small text-muted">Output</label>
+              <iframe id="output-3" sandbox="allow-scripts"
+                      class="challenge-output" title="Challenge 3 output"></iframe>
+            </div>
+          </div>
+
+          <div style="display:none">
+            <textarea id="seed-3">var pledges = [
+    { name: 'Alex Johnson',  tasks: 5, active: true  },
+    { name: 'Maria Garcia',  tasks: 3, active: false },
+    { name: 'Chris Lee',     tasks: 7, active: true  },
+    { name: 'Taylor Smith',  tasks: 2, active: true  },
+    { name: 'Jordan Kim',    tasks: 6, active: false }
+];
+
+var searchInput       = document.getElementById('search');
+var sortSelect        = document.getElementById('sort');
+var activeOnlyCheckbox = document.getElementById('active-only');
+var pledgeList        = document.getElementById('pledge-list');
+
+function getFiltered(list) {
+    // TODO: filter by searchInput.value (case-insensitive name match)
+    // and by activeOnlyCheckbox.checked
+    return list; // BUG: stub — returns list unchanged
+}
+
+function getSorted(list) {
+    // TODO: if sortSelect.value === 'alpha', sort by name A-Z
+    // if sortSelect.value === 'tasks', sort by task count descending
+    // Hint: use list.slice().sort(...) to avoid mutating the original
+    return list; // BUG: stub — returns list unchanged
+}
+
+function renderPledges() {
+    var filtered = getFiltered(pledges);
+    var sorted   = getSorted(filtered);
+    pledgeList.innerHTML = sorted.map(function (p) {
+        return '<div class="pledge-row">' +
+            '<span class="pledge-name">' + p.name + '</span>' +
+            '<span class="pledge-tasks">' + p.tasks + ' tasks</span>' +
+            '<span class="pledge-status ' + (p.active ? 'active' : 'inactive') + '">' +
+            (p.active ? 'Active' : 'Inactive') + '</span>' +
+            '</div>';
+    }).join('');
+}
+
+searchInput.addEventListener('input', renderPledges);
+sortSelect.addEventListener('change', renderPledges);
+activeOnlyCheckbox.addEventListener('change', renderPledges);
+
+renderPledges();</textarea>
+          </div>
+
+          <div class="solution-panel" id="solution-3">
+            <h6 class="fw-semibold text-muted mt-3">Solution</h6>
+            <pre><code>var pledges = [
+    { name: 'Alex Johnson',  tasks: 5, active: true  },
+    { name: 'Maria Garcia',  tasks: 3, active: false },
+    { name: 'Chris Lee',     tasks: 7, active: true  },
+    { name: 'Taylor Smith',  tasks: 2, active: true  },
+    { name: 'Jordan Kim',    tasks: 6, active: false }
+];
+
+var searchInput        = document.getElementById('search');
+var sortSelect         = document.getElementById('sort');
+var activeOnlyCheckbox = document.getElementById('active-only');
+var pledgeList         = document.getElementById('pledge-list');
+
+function getFiltered(list) {
+    var query = searchInput.value.toLowerCase();
+    return list.filter(function (p) {
+        var nameMatch   = p.name.toLowerCase().includes(query);
+        var activeMatch = !activeOnlyCheckbox.checked || p.active;
+        return nameMatch &amp;&amp; activeMatch;
+    });
+}
+
+function getSorted(list) {
+    return list.slice().sort(function (a, b) {
+        if (sortSelect.value === 'alpha') {
+            return a.name.localeCompare(b.name);
+        }
+        return b.tasks - a.tasks;
+    });
+}
+
+function renderPledges() {
+    var filtered = getFiltered(pledges);
+    var sorted   = getSorted(filtered);
+    pledgeList.innerHTML = sorted.map(function (p) {
+        return '&lt;div class="pledge-row"&gt;' +
+            '&lt;span class="pledge-name"&gt;' + p.name + '&lt;/span&gt;' +
+            '&lt;span class="pledge-tasks"&gt;' + p.tasks + ' tasks&lt;/span&gt;' +
+            '&lt;span class="pledge-status ' + (p.active ? 'active' : 'inactive') + '"&gt;' +
+            (p.active ? 'Active' : 'Inactive') + '&lt;/span&gt;' +
+            '&lt;/div&gt;';
+    }).join('');
+}
+
+searchInput.addEventListener('input', renderPledges);
+sortSelect.addEventListener('change', renderPledges);
+activeOnlyCheckbox.addEventListener('change', renderPledges);
+
+renderPledges();</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Challenge 4 — Jinja Template (Jinja)
+       ================================================================ -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="challenge-block difficulty-jinja">
+        <div class="card-header d-flex align-items-center gap-2 p-3">
+          <span class="badge badge-jinja">Jinja</span>
+          <h5 class="mb-0">Challenge 4 — Pledge List Template</h5>
+        </div>
+        <div class="card-body p-3">
+          <p>
+            Flask passes a list of pledge dictionaries to a Jinja2 template. Your job is to
+            write the template code that loops over the list and renders each pledge's name and
+            task count as a list item. This uses <strong>Jinja2 <code>for</code> loops</strong>,
+            <strong>variable interpolation</strong>, and <strong>server-side rendering</strong>.
+          </p>
+
+          <!-- Flask route context -->
+          <div class="mb-3">
+            <p class="fw-semibold small text-muted mb-1">Flask route (already written for you):</p>
+<pre><code>@pledge_bp.route('/pledges')
+@login_required
+def pledge_list():
+    pledges = [
+        {'name': 'Alex Johnson',  'task_count': 5},
+        {'name': 'Maria Garcia',  'task_count': 3},
+        {'name': 'Chris Lee',     'task_count': 7},
+    ]
+    return render_template('pledge/list.html', pledges=pledges)</code></pre>
+          </div>
+
+          <p class="text-muted small">
+            Fill in the four missing Jinja2 pieces below, then click <strong>Check Answer</strong>.
+            Each blank is marked with a comment showing what should go there.
+          </p>
+
+          <div class="row">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-muted">Your Jinja Template</label>
+              <textarea id="jinja-answer-4" class="jinja-answer-textarea">&lt;ul&gt;
+  &lt;!-- TODO: start a for loop: for pledge in pledges --&gt;
+    &lt;li&gt;
+      &lt;!-- TODO: output pledge.name --&gt;
+      —
+      &lt;!-- TODO: output pledge.task_count --&gt; tasks
+    &lt;/li&gt;
+  &lt;!-- TODO: end the for loop --&gt;
+&lt;/ul&gt;</textarea>
+              <div class="challenge-controls">
+                <button class="btn btn-primary btn-sm"
+                        onclick="checkJinjaAnswer('4', jinjaPatterns4)">Check Answer</button>
+                <button class="btn btn-outline-secondary btn-sm" id="solution-btn-4"
+                        onclick="showSolution('4')">Show Solution</button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-muted">Results</label>
+              <div id="jinja-results-4" class="mt-2"></div>
+            </div>
+          </div>
+
+          <div class="solution-panel" id="solution-4">
+            <h6 class="fw-semibold text-muted mt-3">Solution</h6>
+            {% raw %}
+            <pre><code>&lt;ul&gt;
+  {% for pledge in pledges %}
+    &lt;li&gt;{{ pledge.name }} — {{ pledge.task_count }} tasks&lt;/li&gt;
+  {% endfor %}
+&lt;/ul&gt;</code></pre>
+            {% endraw %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.container-fluid -->
+{% endblock %}
+
+{% block scripts %}
+<!-- Ace Editor (must load before challenges.js) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.2/ace.min.js"></script>
+<script src="{{ url_for('static', filename='js/challenges.js') }}"></script>
+
+<script>
+  // HTML/CSS scaffold injected into each output iframe.
+  // These strings contain no Jinja syntax so no {% raw %} is needed.
+
+  // ---- Challenge 1 scaffolds ----
+  var htmlScaffold1 = `<div id="task-card" style="padding:1rem;border:1px solid #dee2e6;border-radius:0.5rem;display:flex;align-items:center;gap:0.75rem;font-family:sans-serif;margin:1rem;transition:background 0.2s,border-color 0.2s;">
+  <input type="checkbox" id="task-checkbox" style="width:18px;height:18px;cursor:pointer;">
+  <span id="task-title" style="font-size:1rem;">Complete new member orientation</span>
+  <span id="task-badge" style="margin-left:auto;background:#0d6efd;color:white;padding:0.25rem 0.5rem;border-radius:0.375rem;font-size:0.75rem;">To Do</span>
+</div>`;
+  var cssScaffold1 = `.task-done{background-color:#d1e7dd!important;border-color:#badbcc!important;} .task-title-done{text-decoration:line-through;color:#6c757d;} .badge-done{background-color:#198754!important;}`;
+
+  // ---- Challenge 2 scaffolds ----
+  var htmlScaffold2 = `<div style="max-width:360px;font-family:sans-serif;padding:1.25rem;">
+  <h4 style="margin-bottom:1rem;">Pledge Login</h4>
+  <form id="login-form">
+    <div style="margin-bottom:0.75rem;">
+      <label for="email" style="display:block;font-weight:600;margin-bottom:0.25rem;">Email</label>
+      <input type="text" id="email" placeholder="you@umich.edu" style="width:100%;box-sizing:border-box;padding:0.5rem;border:1px solid #dee2e6;border-radius:0.375rem;">
+      <div id="email-error" style="color:#dc3545;font-size:0.875rem;display:none;margin-top:0.25rem;"></div>
+    </div>
+    <div style="margin-bottom:0.75rem;">
+      <label for="password" style="display:block;font-weight:600;margin-bottom:0.25rem;">Password</label>
+      <input type="password" id="password" placeholder="Enter password" style="width:100%;box-sizing:border-box;padding:0.5rem;border:1px solid #dee2e6;border-radius:0.375rem;">
+      <div id="password-error" style="color:#dc3545;font-size:0.875rem;display:none;margin-top:0.25rem;"></div>
+    </div>
+    <button type="submit" style="background:#0d6efd;color:white;border:none;padding:0.5rem 1rem;border-radius:0.375rem;cursor:pointer;">Log In</button>
+    <div id="success-msg" style="color:#198754;font-weight:600;margin-top:0.75rem;display:none;">Login successful!</div>
+  </form>
+</div>`;
+  var cssScaffold2 = ``;
+
+  // ---- Challenge 3 scaffolds ----
+  var htmlScaffold3 = `<div style="font-family:sans-serif;padding:1rem;">
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center;">
+    <input type="text" id="search" placeholder="Search by name..." style="padding:0.4rem 0.6rem;border:1px solid #dee2e6;border-radius:0.375rem;flex:1;min-width:120px;">
+    <select id="sort" style="padding:0.4rem 0.6rem;border:1px solid #dee2e6;border-radius:0.375rem;">
+      <option value="alpha">Sort: A&#8211;Z</option>
+      <option value="tasks">Sort: Most Tasks</option>
+    </select>
+    <label style="display:flex;align-items:center;gap:0.4rem;white-space:nowrap;cursor:pointer;">
+      <input type="checkbox" id="active-only"> Active only
+    </label>
+  </div>
+  <div id="pledge-list"></div>
+</div>`;
+  var cssScaffold3 = `.pledge-row{display:flex;align-items:center;gap:1rem;padding:0.6rem 0.75rem;border-bottom:1px solid #dee2e6;} .pledge-name{font-weight:600;flex:1;} .pledge-tasks{color:#6c757d;font-size:0.875rem;} .pledge-status.active{color:#198754;font-weight:500;} .pledge-status.inactive{color:#dc3545;font-weight:500;}`;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initChallenge('1');
+    runChallenge('1', htmlScaffold1, cssScaffold1);
+    initChallenge('2');
+    runChallenge('2', htmlScaffold2, cssScaffold2);
+    initChallenge('3');
+    runChallenge('3', htmlScaffold3, cssScaffold3);
+    // Challenge 4 uses a plain textarea — no Ace init needed
+  });
+</script>
+
+{% raw %}
+<script>
+  // Jinja check patterns for Challenge 4.
+  // Wrapped in {% raw %} so Jinja does not interpret the {{ }} and {% %} as template syntax.
+  var jinjaPatterns4 = [
+    '{% for pledge in pledges %}',
+    '{{ pledge.name }}',
+    '{{ pledge.task_count }}',
+    '{% endfor %}'
+  ];
+</script>
+{% endraw %}
+{% endblock %}

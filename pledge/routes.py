@@ -161,6 +161,18 @@ def delete_coffee_chat(chat_id):
     return redirect(url_for('pledge.coffee_chats'))
 
 
+@pledge_bp.route('/learn')
+@login_required
+def learn():
+    """
+    Interactive Web Dev Essentials tutorial page for pledges.
+
+    Provides tutorial sections on HTML/CSS/JS and four interactive
+    coding challenges backed by Ace Editor + sandboxed iframes.
+    """
+    return render_template('pledge/learn.html')
+
+
 @pledge_bp.route('/architecture')
 @login_required
 def architecture():
